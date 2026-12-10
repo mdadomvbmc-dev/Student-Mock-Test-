@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>সবুজ কম্পিউটার ট্রেনিং সেন্টার – মক টেস্ট</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f9d58;--g2:#0b6b3d;--bg:#f2f7f4;--t:#15251b;--m:#68796f;--r:#e5484d;--b:#dce7e0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--t);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit}
+.top{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.top b{font-size:17px}.w{max-width:780px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--b);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(15,70,40,.06)}
+.hero{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;border:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;background:var(--g);color:#fff;font-weight:600}
+button.s{background:#e8f3ec;color:var(--g2)}button.d{background:#fdeaea;color:var(--r)}button:disabled{opacity:.5}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--b);border-radius:12px;margin:5px 0 10px;background:#fff}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--g)}
+label{font-size:13px;color:var(--m);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.bd{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:#e8f3ec;color:var(--g2);font-weight:600}
+.bd.w2{background:#fff3dc;color:#a05a00}.bd.w3{background:#fdeaea;color:var(--r)}
+.opt{display:block;width:100%;text-align:left;background:#fff;color:var(--t);border:1.5px solid var(--b);margin:8px 0;padding:13px 14px;font-weight:500}
+.opt.on{border-color:var(--g);background:#e8f3ec}
+.pal{display:flex;flex-wrap:wrap;gap:6px}.pal button{width:38px;height:38px;padding:0;background:#fff;color:var(--t);border:1.5px solid var(--b)}
+.pal button.a{background:var(--g);color:#fff;border-color:var(--g)}.pal button.c{outline:3px solid #b9e4c9}
+.tm{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}.tm.lo{color:#ffd1d1}
+.bar{height:8px;background:#e3ece6;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+#ov{position:fixed;inset:0;background:rgba(10,30,20,.97);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:50;font-size:18px}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:40;overflow:auto;padding:14px}
+#md>div{max-width:680px;margin:20px auto}
+.ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:30px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--b);text-align:left}
+.sc{overflow-x:auto}.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+#tt{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#16241b;color:#fff;padding:10px 18px;border-radius:12px;z-index:60;display:none}
+.ok{color:var(--g2)}.bad{color:var(--r)}.sm{font-size:13px;color:var(--m)}
+@media print{body{display:none}}
+</style></head><body>
+<div class="top"><b>🌿 সবুজ কম্পিউটার ট্রেনিং সেন্টার</b><span id="tr"></span></div>
+<div id="app"></div><div id="ov"></div><div id="md"></div><div id="tt"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInAnonymously,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app0=initializeApp({apiKey:"AIzaSyDffjTSQdV-HVJQS0Od2BHxenwCldSihJE",authDomain:"student-mock-test.firebaseapp.com",projectId:"student-mock-test",storageBucket:"student-mock-test.firebasestorage.app",messagingSenderId:"892025859933",appId:"1:892025859933:web:7e6ade70e112579f16c2b4"});
+const auth=getAuth(app0),db=getFirestore(app0);
+const $=s=>document.querySelector(s),app=$('#app');
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),LV=['','সহজ','মাঝারি','কঠিন'];
+const mmss=s=>bn(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'));
+const toast=m=>{const t=$('#tt');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)};
+const load=()=>app.innerHTML='<div class="w"><div class="card">লোড হচ্ছে…</div></div>';
+const modal=h=>{$('#md').innerHTML='<div class="card">'+h+'<button class="s" onclick="md0()" style="margin-top:10px">বন্ধ করুন</button></div>';$('#md').style.display='block'};
+const md0=()=>$('#md').style.display='none';
+const dt=ms=>ms?new Date(ms).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'}):'-';
+let S=null;
+
+/* ---------- প্রশ্ন পার্সার (ইমপোর্ট ও নমুনা) ---------- */
+const SEED=`M|1|Undo-এর কীবোর্ড কমান্ড কোনটি?|Ctrl+X;Ctrl+Z;Ctrl+O;Ctrl+F4|2
+M|1|কপি করার কীবোর্ড কমান্ড কোনটি?|Ctrl+Z;Ctrl+V;Ctrl+C;Ctrl+P|3
+M|1|এক বাইট সমান কত বিট?|৪ বিট;৬ বিট;৮ বিট;১৬ বিট|3
+M|1|মনিটর কোন ধরনের ডিভাইস?|ইনপুট;আউটপুট;প্রসেসিং;মেমোরি|2
+M|1|RAM কোন ধরনের মেমোরি?|স্থায়ী;অস্থায়ী;সহায়ক;কোনোটিই নয়|2
+M|1|CPU-এর পূর্ণরূপ কী?|Central Processing Unit;Central Program Unit;Control Processing Unit;Computer Processing Unit|1
+M|2|১ GB সমান কত মেগাবাইট?|১০০০;১০২৪;১০৪৮;২০৪৮|2
+M|2|প্রথম মাইক্রোপ্রসেসর 4004 কত সালে আবিষ্কৃত হয়?|১৯৭০;১৯৭১;১৯৭২;১৯৭৩|2
+M|2|এক্সেলে A5 থেকে A10 পর্যন্ত যোগ করার ফাংশন কোনটি?|=SUM(A5+A10);=SUM(A5:A10);=SUM(A5;A10);=ADD(A5:A10)|2
+M|2|এক্সেলের Logical ফাংশন কোনটি?|=SUM();=AVERAGE();=IF();=ABS()|3
+M|2|(২১)₁₀ সংখ্যাটির বাইনারি মান কত?|10101;11001;10011;10110|1
+M|2|কোনটি এন্টিভাইরাস সফটওয়্যার নয়?|Avast;Linux;Norton;Avira|2
+M|3|(২৯)₁₀ সংখ্যাটির বাইনারি মান কত?|11011;11110;11101;10111|3
+M|3|EDSAC কম্পিউটার কে আবিষ্কার করেন?|মরিস উইলকস;মরিস বুখাইল;মরিস বিলকিস;হারম্যান হলেরিথ|1
+M|3|এক্সেল ২০০৭/২০১০-এ সারি ও কলামের সংখ্যা কত?|65536 × 256;1048576 × 16384;1024 × 256;16384 × 1048576|2
+W|1|কম্পিউটার কাকে বলে?|যে যন্ত্র বিদ্যুতের সাহায্যে সুশৃঙ্খল প্রোগ্রামের ভিত্তিতে বিভিন্ন সমস্যার সমাধান দ্রুত, নির্ভুল ও সূক্ষ্মভাবে করে তাকে কম্পিউটার বলে।
+W|2|CC ও BCC-এর পার্থক্য লেখো।|CC (Carbon Copy)-তে পাঠানো ইমেইলে প্রাপকরা সবার ঠিকানা দেখতে পায়; BCC (Blind Carbon Copy)-তে শুধু যাকে পাঠানো হয় সে-ই দেখতে পায়।
+W|2|SAVE ও SAVE AS-এর পার্থক্য লেখো।|SAVE ডকুমেন্ট সংরক্ষণ করে। SAVE AS-এ ডকুমেন্ট নতুন নামে/স্থানে সংরক্ষিত হয় এবং মূল ফাইল অক্ষত থাকে।
+W|3|Primary Key কাকে বলে?|ডাটাবেজ টেবিলের প্রতিটি রো-এর যে ইউনিক মান তার পরিচয় বহন করে এবং অন্য টেবিলের সাথে রিলেশন তৈরিতে সাহায্য করে, তাকে Primary Key বলে।
+W|3|Foreign Key কী?|দুটি টেবিলের মধ্যে যোগসূত্র স্থাপনের জন্য দ্বিতীয় টেবিলে যে কী ব্যবহৃত হয় তাকে Foreign Key বলে।`;
+function parse(t){return t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim()),lv=Math.min(3,Math.max(1,+p[1]||1));
+if(p[0]=='M'){const o=(p[3]||'').split(';').map(x=>x.trim()).filter(Boolean),a=(+p[4])-1;if(!p[2]||o.length<2||!(a>=0&&a<o.length))return null;return{t:'M',l:lv,q:p[2],o,a,ans:''}}
+if(p[0]=='W'&&p[2])return{t:'W',l:lv,q:p[2],o:[],a:-1,ans:p[3]||''};return null}).filter(Boolean)}
+async function saveQs(arr){for(let i=0;i<arr.length;i+=400){const b=writeBatch(db);arr.slice(i,i+400).forEach((x,j)=>b.set(doc(collection(db,'questions')),{...x,ts:Date.now()+i+j}));await b.commit()}}
+
+/* ---------- সিডেড র‍্যান্ডম ---------- */
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+/* ---------- স্টুডেন্ট ---------- */
+async function home(){
+ load();
+ try{
+  const ex=(await getDocs(query(collection(db,'exams'),where('active','==',true)))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
+  const hs=(await getDocs(query(collection(db,'attempts'),where('uid','==',auth.currentUser.uid)))).docs.map(d=>d.data()).filter(a=>a.status=='done').sort((a,b)=>b.endMs-a.endMs);
+  window.HS=hs;
+  const avg=hs.length?Math.round(hs.reduce((s,a)=>s+(a.mcq?a.score/a.mcq:0),0)/hs.length*100):0;
+  app.innerHTML=`<div class="w"><div class="card hero"><h2 style="margin:0 0 6px">মক টেস্টে স্বাগতম 👋</h2><div>নিচের চলমান পরীক্ষা থেকে একটি বেছে নিন, নাম-ফোন-ব্যাচ দিয়ে এনরোল করুন এবং পরীক্ষা শুরু করুন।</div></div>
+  <h3>চলমান পরীক্ষা</h3>${ex.map(e=>`<div class="card row sp"><div><b>${E(e.title)}</b><div class="sm">${bn(e.qids.length)}টি প্রশ্ন · ${bn(e.mins)} মিনিট</div></div><button onclick="enroll('${e.id}')">এনরোল করুন</button></div>`).join('')||'<div class="card sm">এখন কোনো পরীক্ষা চালু নেই।</div>'}
+  <h3>আমার প্রোগ্রেস</h3>
+  ${hs.length?`<div class="card"><div class="row sp"><span>মোট পরীক্ষা: <b>${bn(hs.length)}</b></span><span>গড় ফলাফল: <b>${bn(avg)}%</b></span></div><div class="bar" style="margin-top:8px"><i style="width:${avg}%"></i></div></div>`+hs.map((a,i)=>`<div class="card row sp"><div><b>${E(a.examTitle)}</b><div class="sm">${dt(a.endMs)}</div></div><div class="row"><b class="ok">${bn(a.score)}/${bn(a.mcq)}</b><button class="s" onclick="showRes(HS[${i}])">বিস্তারিত</button></div></div>`).join(''):'<div class="card sm">এই ডিভাইসে এখনো কোনো পরীক্ষা দেওয়া হয়নি।</div>'}
+  <p class="sm" style="text-align:center">© সবুজ কম্পিউটার ট্রেনিং সেন্টার, তমালতলা বাজার, বাগাতিপাড়া, নাটোর</p></div>`;
+ }catch(e){app.innerHTML='<div class="w"><div class="card bad">লোড করা যায়নি: '+E(e.message)+'</div></div>'}
+}
+function enroll(id){
+ const p=JSON.parse(localStorage.getItem('prof')||'{}');
+ app.innerHTML=`<div class="w"><div class="card"><h3 style="margin-top:0">এনরোলমেন্ট</h3>
+ <label>পূর্ণ নাম</label><input id="n" value="${E(p.name||'')}" placeholder="আপনার নাম">
+ <label>মোবাইল নম্বর (১১ সংখ্যা)</label><input id="p" inputmode="numeric" maxlength="11" value="${E(p.phone||'')}" placeholder="01XXXXXXXXX">
+ <label>ব্যাচ / সময়</label><input id="b" value="${E(p.batch||'')}" placeholder="যেমন: সকাল ১০টা - জানুয়ারি ব্যাচ">
+ <div class="card sm" style="background:#fff8e6">⚠️ নিয়ম: পরীক্ষা চলাকালীন অন্য ট্যাব/অ্যাপে গেলে সতর্কতা দেওয়া হবে; ৩ বার হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে। কপি, স্ক্রিনশট ও রাইট-ক্লিক নিষিদ্ধ। একই নম্বর দিয়ে একবারই পরীক্ষা দেওয়া যাবে।</div>
+ <div class="row"><button onclick="start('${id}')">পরীক্ষা শুরু করুন</button><button class="s" onclick="home()">ফিরে যান</button></div></div></div>`;
+}
+async function start(exId){
+ const name=$('#n').value.trim(),phone=$('#p').value.trim(),batch=$('#b').value.trim();
+ if(name.length<3)return toast('সঠিক নাম লিখুন');
+ if(!/^01\d{9}$/.test(phone))return toast('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');
+ if(!batch)return toast('ব্যাচ লিখুন');
+ localStorage.setItem('prof',JSON.stringify({name,phone,batch}));
+ load();
+ try{
+  const exS=await getDoc(doc(db,'exams',exId));if(!exS.exists()||!exS.data().active){toast('পরীক্ষাটি বন্ধ আছে');return home()}
+  const ex=exS.data(),aid=exId+'_'+phone,ref=doc(db,'attempts',aid);
+  let a;try{a=await getDoc(ref)}catch(e){toast('এই নম্বর দিয়ে অন্য ডিভাইসে আগেই অংশগ্রহণ করা হয়েছে');return home()}
+  let d;
+  if(a.exists()){d=a.data();if(d.status=='done'){toast('এই পরীক্ষা আপনি আগেই দিয়েছেন');return showRes(d)}}
+  else{d={uid:auth.currentUser.uid,examId:exId,examTitle:ex.title,name,phone,batch,status:'running',startMs:Date.now(),ans:{},viol:0,total:ex.qids.length,mcq:0,score:0};await setDoc(ref,d)}
+  const qs=(await Promise.all(ex.qids.map(i=>getDoc(doc(db,'questions',i))))).filter(s=>s.exists()).map(s=>({id:s.id,...s.data()}));
+  if(!qs.length){toast('প্রশ্ন পাওয়া যায়নি');return home()}
+  const r=rng(hash(aid));
+  const Q=qs.map(x=>[x,r()]).sort((a,b)=>a[0].l-b[0].l||a[1]-b[1]).map(([x])=>({...x,ord:x.t=='M'?x.o.map((_,i)=>[i,r()]).sort((a,b)=>a[1]-b[1]).map(z=>z[0]):[]}));
+  S={ref,d,Q,A:d.ans||{},n:0,viol:d.viol||0,end:d.startMs+ex.mins*60000,ac:new AbortController(),done:0,away:0};
+  guards();S.t=setInterval(tick,1000);tick();draw();
+ }catch(e){toast('ত্রুটি: '+e.message);home()}
+}
+const sv=()=>updateDoc(S.ref,{ans:S.A,viol:S.viol}).catch(()=>{});
+function tick(){const s=Math.max(0,Math.round((S.end-Date.now())/1000));const t=$('#tr');t.innerHTML=`⏱ <span class="tm ${s<300?'lo':''}">${mmss(s)}</span>`;if(s<=0)submit(true)}
+function draw(){
+ const {Q,A,n}=S,q=Q[n],ans=Object.keys(A).filter(k=>A[k]!==''&&A[k]!=null).length;
+ app.innerHTML=`<div class="w"><div class="card"><div class="row sp"><span class="sm">প্রশ্ন ${bn(n+1)} / ${bn(Q.length)}</span><span class="bd ${q.l>1?'w'+q.l:''}">${LV[q.l]} · ${q.t=='M'?'MCQ':'বড় প্রশ্ন'}</span></div>
+ <div class="bar" style="margin:8px 0"><i style="width:${ans/Q.length*100}%"></i></div>
+ <h3 style="line-height:1.6">${bn(n+1)}। ${E(q.q)}</h3>
+ ${q.t=='M'?q.ord.map(i=>`<button class="opt ${A[q.id]===i?'on':''}" onclick="pick(${i})">${E(q.o[i])}</button>`).join(''):`<textarea id="wa" rows="7" placeholder="এখানে উত্তর লিখুন…" oninput="wr(this.value)">${E(A[q.id]||'')}</textarea>`}
+ <div class="row sp" style="margin-top:10px"><button class="s" ${n?'':'disabled'} onclick="nav(-1)">← আগের</button>${n<Q.length-1?'<button onclick="nav(1)">পরের →</button>':'<button onclick="fin()">জমা দিন ✓</button>'}</div></div>
+ <div class="card"><div class="sm" style="margin-bottom:8px">প্রশ্ন তালিকা (উত্তর দেওয়া: ${bn(ans)}/${bn(Q.length)})</div><div class="pal">${Q.map((x,i)=>`<button class="${A[x.id]!=null&&A[x.id]!==''?'a':''} ${i==n?'c':''}" onclick="go(${i})">${bn(i+1)}</button>`).join('')}</div><button class="d" style="margin-top:12px" onclick="fin()">পরীক্ষা জমা দিন</button></div></div>`;
+ scrollTo(0,0)
+}
+const pick=i=>{S.A[S.Q[S.n].id]=i;sv();draw()};
+let wt;const wr=v=>{S.A[S.Q[S.n].id]=v;clearTimeout(wt);wt=setTimeout(sv,1200)};
+const nav=d=>{S.n+=d;draw()},go=i=>{S.n=i;draw()};
+function fin(){const un=S.Q.filter(x=>S.A[x.id]==null||S.A[x.id]==='').length;if(confirm(un?`আপনার ${bn(un)}টি প্রশ্নের উত্তর বাকি। তবুও জমা দেবেন?`:'পরীক্ষা জমা দিতে চান?'))submit()}
+function guards(){
+ const o={signal:S.ac.signal},ov=$('#ov'),stop=e=>e.preventDefault();
+ ['contextmenu','paste','drop','dragstart'].forEach(ev=>document.addEventListener(ev,stop,o));['copy','cut','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.tagName!='TEXTAREA')stop(e)},o));
+ document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key=='F12'||e.key=='PrintScreen'||(e.ctrlKey||e.metaKey)&&(k=='v'||['c','p','s','u','a','x'].includes(k)&&e.target.tagName!='TEXTAREA'))stop(e)},o);
+ document.addEventListener('keyup',e=>{if(e.key=='PrintScreen'){navigator.clipboard?.writeText('').catch(()=>{});leave()}},o);
+ const leave=()=>{if(S.away||S.done)return;S.away=1;S.viol++;sv();ov.style.display='flex';ov.innerHTML=S.viol>=3?'৩ বার নিয়ম ভঙ্গ হয়েছে। পরীক্ষা জমা হচ্ছে…':`⚠️ আপনি পরীক্ষার পেজ ছেড়েছেন।<br>সতর্কতা ${bn(S.viol)}/৩ — ৩ বার হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে।`;if(S.viol>=3)submit(true)};
+ const back=()=>{if(!S.away||S.done)return;if(document.hidden)return;S.away=0;setTimeout(()=>{if(!S.away)ov.style.display='none'},1500)};
+ document.addEventListener('visibilitychange',()=>document.hidden?leave():back(),o);
+ addEventListener('blur',leave,o);addEventListener('focus',back,o);
+ addEventListener('beforeunload',e=>{if(!S.done){e.preventDefault();e.returnValue=''}},o);
+}
+async function submit(auto){
+ if(S.done)return;S.done=1;clearInterval(S.t);S.ac.abort();$('#ov').style.display='none';$('#tr').innerHTML='';load();
+ let ok=0,m=0;
+ const rev=S.Q.map(q=>{const u=S.A[q.id];if(q.t=='M'){m++;const c=u===q.a;if(c)ok++;return{q:q.q,t:'M',u:u==null?'':q.o[u],c:q.o[q.a],ok:c}}return{q:q.q,t:'W',u:u||'',c:q.ans||''}});
+ const res={status:'done',score:ok,mcq:m,total:S.Q.length,rev,ans:S.A,endMs:Date.now(),viol:S.viol,auto:!!auto};
+ try{await updateDoc(S.ref,res)}catch(e){toast('সেভ ব্যর্থ: ইন্টারনেট চেক করুন')}
+ showRes({...S.d,...res});
+}
+function revHtml(rev){
+ const w=rev.filter(x=>x.t=='M'&&!x.ok),wr=rev.filter(x=>x.t=='W');
+ return `${w.length?'<h4>❌ ভুল উত্তরগুলো ('+bn(w.length)+')</h4>'+w.map(x=>`<div class="card"><b>${E(x.q)}</b><div class="bad">আপনার উত্তর: ${E(x.u)||'দেওয়া হয়নি'}</div><div class="ok">সঠিক উত্তর: ${E(x.c)}</div></div>`).join(''):'<div class="card ok">🎉 সব MCQ সঠিক!</div>'}
+ ${wr.length?'<h4>✍️ বড় প্রশ্নের আদর্শ উত্তর</h4>'+wr.map(x=>`<div class="card"><b>${E(x.q)}</b><div class="sm">আপনার উত্তর: ${E(x.u)||'দেওয়া হয়নি'}</div><div class="ok">আদর্শ উত্তর: ${E(x.c)}</div></div>`).join(''):''}`;
+}
+function showRes(d){
+ const p=d.mcq?Math.round(d.score/d.mcq*100):0,col=p>=70?'var(--g)':p>=40?'#e69a00':'var(--r)';
+ const un=(d.rev||[]).filter(x=>x.t=='M'&&!x.u).length;
+ app.innerHTML=`<div class="w"><div class="card" style="text-align:center"><h3 style="margin-top:0">${E(d.examTitle)}</h3>
+ <div class="ring" style="background:conic-gradient(${col} ${p*3.6}deg,#e3ece6 0)"><span style="background:#fff;border-radius:50%;width:98px;height:98px;display:grid;place-items:center">${bn(p)}%</span></div>
+ <b style="color:${col}">${p>=80?'চমৎকার! 🏆':p>=60?'ভালো হয়েছে 👍':p>=40?'আরও অনুশীলন দরকার':'আবার চেষ্টা করুন 💪'}</b><div class="row" style="justify-content:center;gap:18px;margin-top:6px"><span class="ok">✔ সঠিক ${bn(d.score)}</span><span class="bad">✘ ভুল ${bn(d.mcq-d.score-un)}</span><span class="sm">○ বাকি ${bn(un)}</span></div>
+ <div class="sm" style="margin-top:6px">${E(d.name)} · ${E(d.batch)}${d.auto?' · স্বয়ংক্রিয় জমা':''}</div></div>
+ ${revHtml(d.rev||[])}<button onclick="home()">হোমে ফিরুন</button></div>`;
+ scrollTo(0,0);
+}
+
+/* ---------- অ্যাডমিন ---------- */
+let tab='q',QB=[],EX=[];
+async function admin(){
+ const u=auth.currentUser;
+ if(!u||u.isAnonymous){app.innerHTML=`<div class="w"><div class="card"><h3 style="margin-top:0">🔐 অ্যাডমিন লগইন</h3><label>ইমেইল</label><input id="em" type="email"><label>পাসওয়ার্ড</label><input id="pw" type="password"><button onclick="login()">লগইন</button> <button class="s" onclick="location.hash='';route()">স্টুডেন্ট পেজ</button></div></div>`;return}
+ load();
+ try{
+  QB=(await getDocs(collection(db,'questions'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.l-b.l||a.ts-b.ts);
+  EX=(await getDocs(collection(db,'exams'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
+ }catch(e){app.innerHTML='<div class="w"><div class="card bad">অনুমতি নেই বা লোড ব্যর্থ: '+E(e.message)+'<br><button onclick="logout()">লগআউট</button></div></div>';return}
+ app.innerHTML=`<div class="w"><div class="row sp" style="margin-bottom:10px"><b>অ্যাডমিন প্যানেল</b><button class="d" onclick="logout()">লগআউট</button></div>
+ <div class="tabs">${[['q','প্রশ্নব্যাংক'],['e','পরীক্ষা'],['r','ফলাফল']].map(([k,v])=>`<button class="${tab==k?'':'s'}" onclick="tab='${k}';admin()">${v}</button>`).join('')}</div><div id="tb"></div></div>`;
+ ({q:tQ,e:tE,r:tR})[tab]();
+}
+const login=async()=>{try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value);admin()}catch(e){toast('ইমেইল বা পাসওয়ার্ড ভুল')}};
+const logout=async()=>{await signOut(auth);await signInAnonymously(auth);location.hash='';route()};
+function tQ(){
+ $('#tb').innerHTML=`<div class="card"><b>নতুন প্রশ্ন</b><div class="row"><div style="flex:1"><label>ধরন</label><select id="qt" onchange="qtc()"><option value="M">MCQ</option><option value="W">বড় প্রশ্ন</option></select></div><div style="flex:1"><label>লেভেল</label><select id="ql"><option value="1">সহজ</option><option value="2">মাঝারি</option><option value="3">কঠিন</option></select></div></div>
+ <label>প্রশ্ন</label><textarea id="qq" rows="2"></textarea>
+ <div id="mc">${[1,2,3,4].map(i=>`<label>অপশন ${bn(i)}</label><input class="qo">`).join('')}<label>সঠিক অপশন</label><select id="qa"><option value="0">১</option><option value="1">২</option><option value="2">৩</option><option value="3">৪</option></select></div>
+ <div id="wc" style="display:none"><label>আদর্শ উত্তর</label><textarea id="qw" rows="3"></textarea></div><button onclick="addQ()">যোগ করুন</button></div>
+ <div class="card"><b>বাল্ক ইমপোর্ট</b><div class="sm">প্রতি লাইনে একটি। MCQ: <code>M|লেভেল(১-৩)|প্রশ্ন|অপশন১;অপশন২;অপশন৩;অপশন৪|সঠিক নম্বর</code><br>বড় প্রশ্ন: <code>W|লেভেল|প্রশ্ন|আদর্শ উত্তর</code></div>
+ <textarea id="bk" rows="5"></textarea><div class="row"><button onclick="imp()">ইমপোর্ট</button><button class="s" onclick="seed()">নমুনা ২০টি প্রশ্ন লোড</button></div></div>
+ <div class="card"><b>মোট প্রশ্ন: ${bn(QB.length)}</b> <span class="sm">(MCQ ${bn(QB.filter(x=>x.t=='M').length)}, বড় ${bn(QB.filter(x=>x.t=='W').length)})</span></div>
+ <input placeholder="🔍 প্রশ্ন খুঁজুন…" oninput="fq(this.value)">${QB.map((x,i)=>`<div class="card row sp qr"><div style="flex:1;min-width:200px"><span class="bd ${x.l>1?'w'+x.l:''}">${LV[x.l]}</span> <span class="bd">${x.t=='M'?'MCQ':'বড়'}</span><div>${E(x.q)}</div>${x.t=='M'?`<div class="sm ok">✔ ${E(x.o[x.a])}</div>`:''}</div><div class="row"><button class="s" onclick="editQ(${i})">এডিট</button><button class="d" onclick="delQ('${x.id}')">মুছুন</button></div></div>`).join('')}`;
+}
+const qtc=()=>{const m=$('#qt').value=='M';$('#mc').style.display=m?'':'none';$('#wc').style.display=m?'none':''};
+async function addQ(){
+ const t=$('#qt').value,q=$('#qq').value.trim(),l=+$('#ql').value;if(!q)return toast('প্রশ্ন লিখুন');
+ let x={t,l,q,o:[],a:-1,ans:'',ts:Date.now()};
+ if(t=='M'){const o=[...document.querySelectorAll('.qo')].map(i=>i.value.trim());if(o.some(v=>!v))return toast('সব অপশন পূরণ করুন');x.o=o;x.a=+$('#qa').value}else x.ans=$('#qw').value.trim();
+ await addDoc(collection(db,'questions'),x);toast('যোগ হয়েছে');admin();
+}
+const delQ=async id=>{if(confirm('প্রশ্নটি মুছবেন?')){await deleteDoc(doc(db,'questions',id));admin()}};
+async function imp(){const a=parse($('#bk').value);if(!a.length)return toast('সঠিক ফরম্যাটে কোনো প্রশ্ন পাওয়া যায়নি');await saveQs(a);toast(bn(a.length)+'টি প্রশ্ন যোগ হয়েছে');admin()}
+async function seed(){if(confirm('২০টি নমুনা প্রশ্ন যোগ করবেন?')){await saveQs(parse(SEED));admin()}}
+function tE(){
+ $('#tb').innerHTML=`<div class="card"><b>নতুন পরীক্ষা তৈরি</b><label>পরীক্ষার নাম</label><input id="et" placeholder="যেমন: মক টেস্ট – ০১"><label>সময় (মিনিট)</label><input id="em2" type="number" value="25">
+ <div class="row sp"><span id="cnt" class="bd">নির্বাচিত: ০</span><button class="s" onclick="auto20()">অটো ২০টি (সহজ→কঠিন)</button></div>
+ <div style="max-height:320px;overflow:auto;margin:8px 0">${QB.map(x=>`<label style="display:flex;gap:8px;align-items:flex-start;color:var(--t);font-weight:400;padding:6px 0;border-bottom:1px solid var(--b)"><input type="checkbox" class="ck" value="${x.id}" onchange="cc()" style="width:auto;margin:4px 0"><span><span class="bd ${x.l>1?'w'+x.l:''}">${LV[x.l]}</span> <span class="bd">${x.t=='M'?'MCQ':'বড়'}</span> ${E(x.q)}</span></label>`).join('')||'<div class="sm">আগে প্রশ্নব্যাংকে প্রশ্ন যোগ করুন।</div>'}</div>
+ <button onclick="mkE()">পরীক্ষা তৈরি করুন</button></div>
+ ${EX.map(e=>`<div class="card"><div class="row sp"><div><b>${E(e.title)}</b> <span class="bd">${e.active?'চালু':'বন্ধ'}</span><div class="sm">${bn(e.qids.length)}টি প্রশ্ন · ${bn(e.mins)} মিনিট</div></div><div class="row"><button class="s" onclick="tg('${e.id}',${!e.active})">${e.active?'বন্ধ করুন':'চালু করুন'}</button><button class="s" onclick="tab='r';window.RX='${e.id}';admin()">ফলাফল</button><button class="d" onclick="delE('${e.id}')">মুছুন</button></div></div></div>`).join('')}`;
+}
+const cc=()=>$('#cnt').textContent='নির্বাচিত: '+bn(document.querySelectorAll('.ck:checked').length);
+function auto20(){const ck=[...document.querySelectorAll('.ck')];ck.forEach(c=>c.checked=false);const by=l=>QB.filter(x=>x.l==l).sort(()=>Math.random()-.5);
+ let pick=[...by(1).slice(0,7),...by(2).slice(0,7),...by(3).slice(0,6)];if(pick.length<20)pick=[...pick,...QB.filter(x=>!pick.includes(x)).sort(()=>Math.random()-.5)].slice(0,20);
+ const ids=new Set(pick.map(x=>x.id));ck.forEach(c=>c.checked=ids.has(c.value));cc()}
+async function mkE(){
+ const title=$('#et').value.trim(),mins=+$('#em2').value,qids=[...document.querySelectorAll('.ck:checked')].map(c=>c.value);
+ if(!title||!(mins>0)||!qids.length)return toast('নাম, সময় ও প্রশ্ন নির্বাচন করুন');
+ await addDoc(collection(db,'exams'),{title,mins,qids,active:true,ts:Date.now()});toast('পরীক্ষা চালু হয়েছে');admin();
+}
+const tg=async(id,v)=>{await updateDoc(doc(db,'exams',id),{active:v});admin()};
+const delE=async id=>{if(confirm('পরীক্ষা মুছবেন? (ফলাফল থাকবে)')){await deleteDoc(doc(db,'exams',id));admin()}};
+async function tR(){
+ const id=window.RX||EX[0]?.id;
+ $('#tb').innerHTML=`<div class="card"><label>পরীক্ষা নির্বাচন</label><select onchange="RX=this.value;admin()">${EX.map(e=>`<option value="${e.id}" ${e.id==id?'selected':''}>${E(e.title)}</option>`).join('')}</select><div id="rs">লোড হচ্ছে…</div></div>`;
+ if(!id)return $('#rs').textContent='কোনো পরীক্ষা নেই';
+ const at=(await getDocs(query(collection(db,'attempts'),where('examId','==',id)))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.score||0)-(a.score||0));
+ window.AT=at;const dn=at.filter(a=>a.status=='done'),av=dn.length?Math.round(dn.reduce((s,a)=>s+(a.mcq?a.score/a.mcq:0),0)/dn.length*100):0;
+ $('#rs').innerHTML=`<div class="row" style="margin:8px 0"><span class="bd">অংশগ্রহণ: ${bn(at.length)}</span><span class="bd">জমা: ${bn(dn.length)}</span><span class="bd">গড়: ${bn(av)}%</span><button class="s" onclick="csv()">⬇ CSV</button></div>
+ <div class="sc"><table><tr><th>#</th><th>নাম</th><th>ফোন</th><th>ব্যাচ</th><th>স্কোর</th><th>সময়</th><th>সতর্কতা</th><th></th></tr>${at.map((a,i)=>`<tr><td>${bn(i+1)}</td><td>${E(a.name)}</td><td>${E(a.phone)}</td><td>${E(a.batch)}</td><td>${a.status=='done'?`<b>${bn(a.score)}/${bn(a.mcq)}</b>`:'চলছে'}</td><td>${a.endMs?bn(Math.max(1,Math.round((a.endMs-a.startMs)/60000)))+' মি.':'-'}</td><td class="${a.viol?'bad':''}">${bn(a.viol||0)}</td><td style="white-space:nowrap"><button class="s" onclick="dtl(${i})">দেখুন</button> <button class="d" onclick="delA('${a.id}')">রিসেট</button></td></tr>`).join('')}</table></div>`;
+}
+const dtl=i=>{const a=AT[i];modal(`<h3 style="margin-top:0">${E(a.name)} · ${E(a.phone)}</h3><div class="sm">${E(a.batch)} · জমা: ${dt(a.endMs)} · সতর্কতা: ${bn(a.viol||0)}${a.auto?' · স্বয়ংক্রিয় জমা':''}</div>${a.rev?revHtml(a.rev):'<p>এখনো জমা দেয়নি।</p>'}`)};
+const delA=async id=>{if(confirm('ফলাফল মুছে শিক্ষার্থীকে আবার পরীক্ষার সুযোগ দেবেন?')){await deleteDoc(doc(db,'attempts',id));admin()}};
+
+const fq=v=>document.querySelectorAll('.qr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v.trim().toLowerCase())?'':'none');
+const editQ=i=>{const x=QB[i];modal(`<b>প্রশ্ন এডিট</b><label>প্রশ্ন</label><textarea id="eq" rows="2">${E(x.q)}</textarea><label>লেভেল</label><select id="el">${[1,2,3].map(l=>`<option value="${l}" ${x.l==l?'selected':''}>${LV[l]}</option>`).join('')}</select>${x.t=='M'?x.o.map((o,j)=>`<label>অপশন ${bn(j+1)}</label><input class="eo" value="${E(o)}">`).join('')+`<label>সঠিক অপশন</label><select id="ea">${x.o.map((_,j)=>`<option value="${j}" ${x.a==j?'selected':''}>${bn(j+1)}</option>`).join('')}</select>`:`<label>আদর্শ উত্তর</label><textarea id="ew" rows="3">${E(x.ans)}</textarea>`}<button onclick="saveQ(${i})" style="margin-right:8px">সেভ</button>`)};
+const saveQ=async i=>{const x=QB[i],q=$('#eq').value.trim();if(!q)return toast('প্রশ্ন লিখুন');const u={q,l:+$('#el').value};if(x.t=='M'){u.o=[...document.querySelectorAll('.eo')].map(v=>v.value.trim());if(u.o.some(v=>!v))return toast('সব অপশন পূরণ করুন');u.a=+$('#ea').value}else u.ans=$('#ew').value.trim();await updateDoc(doc(db,'questions',x.id),u);md0();toast('আপডেট হয়েছে');admin()};
+const csv=()=>{const r=[['নাম','ফোন','ব্যাচ','স্কোর','মোট MCQ','%','সতর্কতা','সময়(মিনিট)']];AT.forEach(a=>r.push([a.name,a.phone,a.batch,a.score,a.mcq,a.mcq?Math.round(a.score/a.mcq*100):0,a.viol||0,a.endMs?Math.round((a.endMs-a.startMs)/60000):'']));const b=new Blob(['\ufeff'+r.map(x=>x.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='result.csv';l.click()};
+/* ---------- রাউটিং ---------- */
+function route(){md0();location.hash=='#admin'?admin():home()}
+Object.assign(window,{fq,editQ,saveQ,csv,md0,enroll,start,pick,wr,nav,go,fin,home,showRes,login,logout,admin,qtc,addQ,delQ,imp,seed,cc,auto20,mkE,tg,delE,dtl,delA,route});
+Object.defineProperty(window,'tab',{get:()=>tab,set:v=>tab=v});
+addEventListener('hashchange',()=>{if(!S||S.done)route()});
+onAuthStateChanged(auth,async u=>{if(!u){await signInAnonymously(auth);return}if(!window.__b){window.__b=1;route()}});
+</script></body></html>
