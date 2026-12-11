@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>সবুজ কম্পিউটার ট্রেনিং সেন্টার – মক টেস্ট</title>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
@@ -14,7 +14,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit}
 .top b{font-size:16px;letter-spacing:.1px;display:flex;align-items:center}
 .w{max-width:780px;margin:0 auto;padding:16px 14px 96px}
 .w>*{animation:up .35s both}
-@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0}to{opacity:1}}
 .card{background:var(--c);border:1px solid var(--b);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
 h2,h3,h4{margin:0 0 8px}h3{font-size:18px}
 .hero{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,var(--p1) 0,var(--p2) 62%,var(--p3) 100%);color:#fff;border:0;position:relative;overflow:hidden;padding:24px 20px}
@@ -61,20 +61,29 @@ label.ckl{display:flex;gap:10px;align-items:center;color:var(--t);font-weight:50
 .ei svg{width:24px;height:24px;stroke:var(--p1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pill{font-weight:700;padding:4px 12px;border-radius:99px;font-size:13px;white-space:nowrap}.pill.g{background:#dcfce7;color:#166534}.pill.y{background:#fef3c7;color:#92400e}.pill.r{background:#fee2e2;color:#991b1b}.pill.n{background:#eef2f6;color:#475569}
 @media print{body:not(.pr){display:none}body.pr{background:#fff}body.pr .top,body.pr .noprint,body.pr #tt{display:none}body.pr .card{box-shadow:none;border:0}.si{break-inside:avoid}}
+body{overflow-wrap:anywhere}.w *{min-width:0}img{max-width:100%}
+.top{gap:10px;padding-top:calc(10px + env(safe-area-inset-top))}.top b{min-width:0;flex:1;line-height:1.4}.top b img{flex:none}#tr{flex:none;white-space:nowrap}
+button{line-height:1.5;max-width:100%}.opt>span:last-child{flex:1}.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}.pal button{width:100%;height:42px}
+.row.sp>div:first-child{flex:1 1 180px}.ex>button{flex:none}.tabs button{flex:none}.sc table{min-width:640px}.sc td{overflow-wrap:normal}
+.pick{max-height:55vh;overflow:auto;border:1.5px solid var(--b);border-radius:14px;padding:0 12px;margin:10px 0}
+.pick label{display:grid!important;grid-template-columns:20px 1fr;gap:12px;line-height:1.6}.pick input{width:20px!important;height:20px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;width:100%}
+@media(max-width:480px){.hi{display:none}.top b{font-size:15px}.ex{flex-wrap:wrap}.ex>button{width:100%}}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}.ct a{text-align:center;padding:11px;border-radius:14px;text-decoration:none;font-weight:700;background:#e9f6ef;color:#064e3b}.ct a:first-child{background:#128c4a;color:#fff}
 </style></head><body>
 <div class="top"><b id="br">🌿 সবুজ কম্পিউটার ট্রেনিং সেন্টার</b><span id="tr"></span></div>
 <div id="app"><div class="w"><div class="card sk"></div><div class="card sk" style="height:90px"></div><div class="card sk" style="height:90px"></div></div></div><div id="ov"></div><div id="md"></div><div id="tt"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,writeBatch,deleteField} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,getDocsFromServer,onSnapshot,writeBatch,deleteField} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app0=initializeApp({apiKey:"AIzaSyDffjTSQdV-HVJQS0Od2BHxenwCldSihJE",authDomain:"student-mock-test.firebaseapp.com",projectId:"student-mock-test",storageBucket:"student-mock-test.firebasestorage.app",messagingSenderId:"892025859933",appId:"1:892025859933:web:7e6ade70e112579f16c2b4"});
 const auth=getAuth(app0);let db;try{db=initializeFirestore(app0,{experimentalAutoDetectLongPolling:true,localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=initializeFirestore(app0,{experimentalAutoDetectLongPolling:true})}
 const $=s=>document.querySelector(s),app=$('#app');
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),LV=['','সহজ','মাঝারি','কঠিন'];
 const mmss=s=>bn(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'));
-const toast=m=>{const t=$('#tt');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)};
+let tid;const toast=m=>{clearTimeout(tid);const t=$('#tt');t.textContent=m;t.style.display='block';tid=setTimeout(()=>t.style.display='none',2800)};
 const load=()=>app.innerHTML='<div class="w"><div class="card sk"></div><div class="card sk" style="height:90px"></div><div class="card sk" style="height:90px"></div></div>';
 const modal=h=>{$('#md').innerHTML='<div class="card">'+h+'<button class="s" onclick="md0()" style="margin-top:10px">বন্ধ করুন</button></div>';$('#md').style.display='block'};
 const md0=()=>$('#md').style.display='none';
@@ -221,18 +230,18 @@ const T=(p,ms=15000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:
 const slow=()=>`<div class="w"><div class="card" style="text-align:center"><h3>সংযোগ ধীর বা বন্ধ</h3><p class="sm">ইন্টারনেট চেক করে আবার চেষ্টা করুন। ধীর নেটওয়ার্কে প্রথমবার একটু বেশি সময় লাগতে পারে।</p><button onclick="home()">আবার চেষ্টা করুন</button></div></div>`;
 const HSVG='<svg class="hi" viewBox="0 0 120 120" width="92" height="92"><rect x="22" y="10" width="76" height="98" rx="12" fill="#fff" fill-opacity=".96"/><rect x="36" y="28" width="48" height="6" rx="3" fill="#cfe9dc"/><rect x="36" y="44" width="34" height="6" rx="3" fill="#cfe9dc"/><rect x="36" y="60" width="42" height="6" rx="3" fill="#cfe9dc"/><circle cx="88" cy="88" r="21" fill="var(--p2)" stroke="#fff" stroke-width="5"/><path d="M78 88l7 7 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const DOC='<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>';
-function paint(ex,hs,anon){window.HS=hs;
+function paint(ex,hs,anon){setTimeout(()=>shopHome(anon));window.HS=hs;
  const pc=a=>a.rev&&a.mcq?Math.round(a.score/a.mcq*100):null,g=hs.filter(a=>pc(a)!=null),avg=g.length?Math.round(g.reduce((t,a)=>t+pc(a),0)/g.length):0,best=g.length?Math.max(...g.map(pc)):0;
  app.innerHTML=`<div class="w"><div class="card hero"><div><div class="hl">মক টেস্ট পোর্টাল</div><h2>${E(SITE.hero||'নিজের প্রস্তুতি যাচাই করুন')}</h2><p>${E(SITE.sub||'এনরোল করুন, সময় ধরে পরীক্ষা দিন এবং সাথে সাথে ফলাফল ও ভুল উত্তরের বিশ্লেষণ দেখুন।')}</p><div class="chips"><b>✓ তাৎক্ষণিক ফলাফল</b><b>✓ প্রোগ্রেস ট্র্যাকার</b><b>✓ মোবাইল-ফ্রেন্ডলি</b></div></div>${HSVG}</div>
  ${SITE.notice?`<div class="card" style="background:#fff8e6;border-color:#fde7a8">📢 ${E(SITE.notice)}</div>`:''}
  <div class="sh">চলমান পরীক্ষা</div>${ex.map(e=>`<div class="card ex"><div class="ei">${DOC}</div><div style="flex:1"><b>${E(e.title)}</b><div class="meta"><span>${bn(e.qids.length)}টি প্রশ্ন</span><span>${bn(e.mins)} মিনিট</span></div></div><button onclick="enroll('${e.id}')">এনরোল</button></div>`).join('')||'<div class="card sm" style="text-align:center">এখন কোনো পরীক্ষা চালু নেই। নতুন পরীক্ষা চালু হলে এখানে দেখতে পাবেন।</div>'}
  <div class="sh">আমার প্রোগ্রেস</div>
  ${hs.length?`<div class="st"><div><b>${bn(hs.length)}</b><span>পরীক্ষা</span></div><div><b>${bn(avg)}%</b><span>গড় ফলাফল</span></div><div><b>${bn(best)}%</b><span>সেরা ফলাফল</span></div></div>`+hs.map((a,i)=>{const p=pc(a);return`<div class="card row sp"><div><b>${E(a.examTitle)}</b><div class="sm">${dt(a.endMs)}</div></div><div class="row"><span class="pill ${p==null?'n':p>=70?'g':p>=40?'y':'r'}">${p==null?'অপেক্ষমাণ':bn(a.score)+'/'+bn(a.mcq)}</span><button class="s" onclick="showRes(HS[${i}])">বিস্তারিত</button></div></div>`}).join(''):(anon?`<div class="card"><b>আগে পরীক্ষা দিয়েছেন?</b><div class="sm" style="margin:4px 0 8px">ফোন নম্বর ও পিন দিয়ে লগইন করে যেকোনো ডিভাইসে প্রোগ্রেস ও কেনা উত্তরপত্র দেখুন।</div><label>মোবাইল নম্বর</label><input id="lp" inputmode="numeric" maxlength="11"><label>পিন</label><input id="ln" type="password" inputmode="numeric" maxlength="6"><button onclick="hl()">লগইন</button></div>`:'<div class="card sm" style="text-align:center">এখনো কোনো পরীক্ষা দেওয়া হয়নি।</div>')}
- ${anon?'':'<div style="text-align:center;margin-top:6px"><button class="s" onclick="logout()">লগআউট</button></div>'}<p class="sm" style="text-align:center;margin-top:18px">${E(SITE.foot||'© সবুজ কম্পিউটার ট্রেনিং সেন্টার, তমালতলা বাজার, বাগাতিপাড়া, নাটোর')}</p></div>`}
+ ${anon?'':'<div style="text-align:center;margin-top:6px"><button class="s" onclick="logout()">লগআউট</button></div>'}${contact('আসসালামু আলাইকুম, আমার সাহায্য দরকার।')}<p class="sm" style="text-align:center;margin-top:18px">${E(SITE.foot||'© সবুজ কম্পিউটার ট্রেনিং সেন্টার, তমালতলা বাজার, বাগাতিপাড়া, নাটোর')}</p></div>`}
 async function home(){document.body.classList.remove('pr');const tok=++HT,U=auth.currentUser,anon=!U||U.isAnonymous;
  let ex=null;try{ex=JSON.parse(localStorage.getItem('exc')||'null')}catch(e){}
  if(ex)paint(ex,window.HS||[],anon);else load();
- try{const jobs=[getDocs(query(collection(db,'exams'),where('active','==',true)))];
+ try{const jobs=[getDocsFromServer(query(collection(db,'exams'),where('active','==',true)))];
   if(!anon)jobs.push(getDocs(query(collection(db,'attempts'),where('uid','==',U.uid))),lo());else OM={};
   const [e1,h1]=await T(Promise.all(jobs));if(tok!=HT)return;
   ex=e1.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);localStorage.setItem('exc',JSON.stringify(ex));
@@ -282,28 +291,27 @@ function draw(){
  app.innerHTML=`<div class="w"><div class="card"><div class="row sp"><span class="sm">প্রশ্ন ${bn(n+1)} / ${bn(Q.length)}</span><span class="bd ${q.l>1?'w'+q.l:''}">${LV[q.l]} · ${q.t=='M'?'MCQ':'বড় প্রশ্ন'}</span></div>
  <div class="bar" style="margin:8px 0"><i style="width:${ans/Q.length*100}%"></i></div>
  <h3 style="line-height:1.6">${bn(n+1)}। ${E(q.q)}</h3>
- ${q.t=='M'?q.ord.map((i,k)=>`<button class="opt ${A[q.id]===i?'on':''}" onclick="pick(${i})"><span class="ol">${'কখগঘঙচ'[k]}</span><span>${E(q.o[i])}</span></button>`).join(''):`<textarea id="wa" rows="7" placeholder="এখানে উত্তর লিখুন…" oninput="wr(this.value)">${E(A[q.id]||'')}</textarea>`}
- <div class="nb"><button class="s" ${n?'':'disabled'} onclick="nav(-1)">← আগের</button>${n<Q.length-1?'<button onclick="nav(1)">পরের →</button>':'<button onclick="fin()">জমা দিন ✓</button>'}</div></div>
- <div class="card"><div class="sm" style="margin-bottom:8px">প্রশ্ন তালিকা (উত্তর দেওয়া: ${bn(ans)}/${bn(Q.length)})</div><div class="pal">${Q.map((x,i)=>`<button class="${A[x.id]!=null&&A[x.id]!==''?'a':''} ${i==n?'c':''}" onclick="go(${i})">${bn(i+1)}</button>`).join('')}</div><button class="d" style="margin-top:12px" onclick="fin()">পরীক্ষা জমা দিন</button></div></div>`;
- scrollTo(0,0)
+ ${q.t=='M'?q.ord.map((i,k)=>`<button class="opt ${A[q.id]===i?'on':''}" onclick="pick(${i})"><span class="ol">${'কখগঘঙচ'[k]}</span><span>${E(q.o[i])}</span></button>`).join(''):`<textarea id="wa" rows="7" placeholder="এখানে উত্তর লিখুন…" oninput="wr(this.value)">${E(A[q.id]||'')}</textarea>`}</div>
+ <div class="card"><div class="sm" style="margin-bottom:8px">প্রশ্ন তালিকা (উত্তর দেওয়া: ${bn(ans)}/${bn(Q.length)})</div><div class="pal">${Q.map((x,i)=>`<button class="${A[x.id]!=null&&A[x.id]!==''?'a':''} ${i==n?'c':''}" onclick="go(${i})">${bn(i+1)}</button>`).join('')}</div><button class="d" style="margin-top:12px" onclick="fin()">পরীক্ষা জমা দিন</button></div></div><div class="nb"><button class="s" ${n?'':'disabled'} onclick="nav(-1)">← আগের</button>${n<Q.length-1?'<button onclick="nav(1)">পরের →</button>':'<button onclick="fin()">জমা দিন ✓</button>'}</div>`;
+ if(S.seen!==n){S.seen=n;scrollTo(0,0)}
 }
 const pick=i=>{S.A[S.Q[S.n].id]=i;sv();draw()};
 let wt;const wr=v=>{S.A[S.Q[S.n].id]=v;clearTimeout(wt);wt=setTimeout(sv,1200)};
 const nav=d=>{S.n+=d;draw()},go=i=>{S.n=i;draw()};
-function fin(){const un=S.Q.filter(x=>S.A[x.id]==null||S.A[x.id]==='').length;if(confirm(un?`আপনার ${bn(un)}টি প্রশ্নের উত্তর বাকি। তবুও জমা দেবেন?`:'পরীক্ষা জমা দিতে চান?'))submit()}
+function fin(){const un=S.Q.filter(x=>S.A[x.id]==null||S.A[x.id]==='').length;S.ask=1;const ok=confirm(un?`আপনার ${bn(un)}টি প্রশ্নের উত্তর বাকি। তবুও জমা দেবেন?`:'পরীক্ষা জমা দিতে চান?');setTimeout(()=>S.ask=0,600);if(ok)submit()}
 function guards(){
  const o={signal:S.ac.signal},ov=$('#ov'),stop=e=>e.preventDefault();
  ['contextmenu','paste','drop','dragstart'].forEach(ev=>document.addEventListener(ev,stop,o));['copy','cut','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.tagName!='TEXTAREA')stop(e)},o));
  document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key=='F12'||e.key=='PrintScreen'||(e.ctrlKey||e.metaKey)&&(k=='v'||['c','p','s','u','a','x'].includes(k)&&e.target.tagName!='TEXTAREA'))stop(e)},o);
  document.addEventListener('keyup',e=>{if(e.key=='PrintScreen'){navigator.clipboard?.writeText('').catch(()=>{});leave()}},o);
- const leave=()=>{if(S.away||S.done)return;S.away=1;S.viol++;sv();ov.style.display='flex';ov.innerHTML=S.viol>=MV()?'নিয়ম ভঙ্গের সীমা শেষ। পরীক্ষা জমা হচ্ছে…':`⚠️ আপনি পরীক্ষার পেজ ছেড়েছেন।<br>সতর্কতা ${bn(S.viol)}/${bn(MV())} — ${bn(MV())} বার হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে।`;if(S.viol>=MV())submit(true)};
+ const leave=()=>{if(S.away||S.done||S.ask)return;S.away=1;S.viol++;sv();ov.style.display='flex';ov.innerHTML=S.viol>=MV()?'নিয়ম ভঙ্গের সীমা শেষ। পরীক্ষা জমা হচ্ছে…':`⚠️ আপনি পরীক্ষার পেজ ছেড়েছেন।<br>সতর্কতা ${bn(S.viol)}/${bn(MV())} — ${bn(MV())} বার হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে।`;if(S.viol>=MV())submit(true)};
  const back=()=>{if(!S.away||S.done)return;if(document.hidden)return;S.away=0;setTimeout(()=>{if(!S.away)ov.style.display='none'},1500)};
  document.addEventListener('visibilitychange',()=>document.hidden?leave():back(),o);
  addEventListener('blur',leave,o);addEventListener('focus',back,o);
  addEventListener('beforeunload',e=>{if(!S.done){e.preventDefault();e.returnValue=''}},o);
 }
 async function submit(auto){
- if(S.done)return;S.done=1;clearInterval(S.t);S.ac.abort();$('#ov').style.display='none';$('#tr').innerHTML='';load();
+ if(S.done)return;S.done=1;clearTimeout(wt);clearInterval(S.t);S.ac.abort();$('#ov').style.display='none';$('#tr').innerHTML='';load();
  const res={status:'done',ans:S.A,endMs:Date.now(),viol:S.viol,auto:!!auto};let d={...S.d,...res};
  try{await updateDoc(S.ref,res);
   if(SITE.instant===false){showRes(d);return}
@@ -325,16 +333,16 @@ function showRes(d){HT++;setTimeout(()=>lbd(d),50);
  <div class="ring" style="background:conic-gradient(${col} ${p*3.6}deg,#e3ece6 0)"><span style="background:#fff;border-radius:50%;width:98px;height:98px;display:grid;place-items:center">${bn(p)}%</span></div>
  <b style="color:${col}">${p>=80?'চমৎকার! 🏆':p>=60?'ভালো হয়েছে 👍':p>=40?'আরও অনুশীলন দরকার':'আবার চেষ্টা করুন 💪'}</b><div class="row" style="justify-content:center;gap:18px;margin-top:6px"><span class="ok">✔ সঠিক ${bn(d.score)}</span><span class="bad">✘ ভুল ${bn(d.mcq-d.score-un)}</span><span class="sm">○ বাকি ${bn(un)}</span></div>
  ${d.wt!=null?`<div class="sm">✍️ বড় প্রশ্নের নম্বর: ${bn(d.wt)}/${bn(10*d.rev.filter(x=>x.t=='W').length)}</div>`:''}<div class="sm" style="margin-top:6px">${E(d.name)} · ${E(d.batch)}${d.auto?' · স্বয়ংক্রিয় জমা':''}</div></div>
- <div id="lb"></div>${revHtml(d.rev||[],SITE.showAns===false)}${sheetBlock(d)}<button onclick="home()">হোমে ফিরুন</button></div>`;
+ <div id="lb"></div>${revHtml(d.rev||[],SITE.showAns===false)}${sheetBlock(d)}<div class="ct"><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(d.examTitle+' পরীক্ষায় আমার স্কোর '+d.score+'/'+d.mcq+'\n'+location.origin+location.pathname)}">ফলাফল শেয়ার করুন</a></div><button onclick="home()">হোমে ফিরুন</button></div>`;
  scrollTo(0,0);
 }
 
 async function lo(){OM={};if(!auth.currentUser)return;try{(await getDocs(query(collection(db,'orders'),where('uid','==',auth.currentUser.uid)))).docs.forEach(x=>OM[x.data().examId]={id:x.id,...x.data()})}catch(e){}}
 function sheetBlock(d){window.LAT=window.LAT||{};LAT[d.examId]=d;if(SITE.sheetOn===false)return'';const o=OM[d.examId],pr=SITE.price??20;
  if(!o||o.status=='rejected')return`<div class="card"><b>📘 পূর্ণাঙ্গ উত্তরপত্র</b><div class="sm" style="margin:6px 0 10px">পরীক্ষার সব প্রশ্নের সঠিক উত্তরসহ প্রিন্টযোগ্য উত্তরপত্র মাত্র <b>${bn(pr)} টাকায়</b>।${o?'<br><span class="bad">আগের অনুরোধ বাতিল হয়েছে। সঠিক ট্রানজেকশন আইডি দিয়ে আবার চেষ্টা করুন।</span>':''}</div><button onclick="buy('${d.examId}')">উত্তরপত্র কিনুন</button></div>`;
- if(o.status=='pending')return`<div class="card">⏳ <b>পেমেন্ট যাচাই চলছে</b><div class="sm">TrxID: ${E(o.trx)} — অ্যাডমিন অনুমোদন দিলে উত্তরপত্র খুলে যাবে। হোমে এসে আবার দেখুন।</div></div>`;
+ if(o.status=='pending')return`<div class="card">⏳ <b>পেমেন্ট যাচাই চলছে</b><div class="sm">TrxID: ${E(o.trx)} — অ্যাডমিন অনুমোদন দিলে উত্তরপত্র খুলে যাবে। অনুমোদন হলে নিজে থেকেই জানানো হবে।</div>${contact(payMsg(o))}</div>`;
  return`<div class="card"><b>✅ উত্তরপত্র আনলক হয়েছে</b><br><button style="margin-top:10px" onclick="sheet('${d.examId}')">📘 উত্তরপত্র দেখুন</button></div>`}
-function buy(examId){HT++;const pr=SITE.price??20,no=SITE.bkash||'01724084350',p=JSON.parse(localStorage.getItem('prof')||'{}');
+function buy(examId){HT++;const pr=window.LAT?.[examId]?.price??SITE.price??20,no=SITE.bkash||'01724084350',p=JSON.parse(localStorage.getItem('prof')||'{}');
  app.innerHTML=`<div class="w"><div class="card"><h3 style="margin-top:0">📘 উত্তরপত্র কিনুন</h3><div class="card" style="background:#fff0f6;border-color:#ffd0e3"><b>বিকাশ — Send Money</b><div style="font-size:24px;font-weight:700;margin:6px 0">${E(no)}</div><div class="sm">এই নম্বরে <b>Send Money</b> করুন, পরিমাণ: <b>${bn(pr)} টাকা</b>। তারপর নিচে TrxID দিন।</div><button class="s" style="margin-top:8px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${E(no)}');toast('নম্বর কপি হয়েছে')">নম্বর কপি করুন</button></div>${SITE.payNote?`<div class="sm" style="margin-bottom:10px">${E(SITE.payNote)}</div>`:''}
  <label>যে বিকাশ নম্বর থেকে পাঠিয়েছেন</label><input id="bs" inputmode="numeric" maxlength="11" value="${E(p.phone||'')}"><label>ট্রানজেকশন আইডি (TrxID)</label><input id="bt" maxlength="12" placeholder="যেমন: 9AB1C2D3E4" style="text-transform:uppercase">
  <div class="row"><button onclick="ord('${examId}')">জমা দিন</button><button class="s" onclick="home()">ফিরে যান</button></div></div></div>`}
@@ -343,12 +351,11 @@ async function ord(examId){const sd=$('#bs').value.trim(),trx=$('#bt').value.tri
  const uid=auth.currentUser.uid,id=examId+'_'+uid,old=OM[examId];load();
  try{const b=writeBatch(db),t=Date.now();
   if(old)b.update(doc(db,'orders',id),{trx,sender:sd,status:'pending',ts:t});
-  else b.set(doc(db,'orders',id),{uid,examId,examTitle:at.examTitle,name:at.name,phone:at.phone,sender:sd,trx,amount:SITE.price??20,status:'pending',ts:t});
-  b.set(doc(db,'trxs',trx),{uid,ts:t});await b.commit();toast('জমা হয়েছে — অনুমোদনের অপেক্ষা করুন')}
- catch(e){toast('এই TrxID আগেই ব্যবহৃত হয়েছে অথবা সমস্যা হয়েছে')}
- home()}
+  else b.set(doc(db,'orders',id),{uid,examId,examTitle:at.examTitle,name:at.name,phone:at.phone,sender:sd,trx,amount:at.price??SITE.price??20,status:'pending',ts:t});
+  b.set(doc(db,'trxs',trx),{uid,ts:t});await b.commit();OM[examId]={examId,examTitle:at.examTitle,trx,sender:sd,amount:at.price??SITE.price??20,status:'pending'};waitO(examId)}
+ catch(e){buy(examId);toast('জমা হয়নি: TrxID আগে ব্যবহৃত অথবা সংযোগ সমস্যা')}}
 async function sheet(examId){HT++;load();
- try{const uid=auth.currentUser.uid,[sd,ad]=await Promise.all([getDoc(doc(db,'sheets',examId)),getDoc(doc(db,'attempts',examId+'_'+uid))]);const it=sd.data().items,a=ad.data(),nm=(a.name+' · '+a.phone).replace(/['"<>&]/g,''),w=encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><text x="10" y="120" transform="rotate(-25 160 110)" font-size="15" fill="rgba(0,0,0,.08)" font-family="sans-serif">${nm}</text></svg>`);
+ try{const uid=auth.currentUser.uid,[sd,ad]=await Promise.all([getDoc(doc(db,'sheets',examId)),getDoc(doc(db,'attempts',examId+'_'+uid))]);const it=sd.data().items,a=ad.exists()?ad.data():OM[examId],nm=(a.name+' · '+a.phone).replace(/['"<>&]/g,''),w=encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><text x="10" y="120" transform="rotate(-25 160 110)" font-size="15" fill="rgba(0,0,0,.08)" font-family="sans-serif">${nm}</text></svg>`);
   document.body.classList.add('pr');
   app.innerHTML=`<div class="w"><div class="row sp noprint" style="margin-bottom:12px"><button class="s" onclick="home()">← ফিরুন</button><button onclick="print()">🖨 প্রিন্ট / PDF সেভ</button></div><div class="card" style="background-image:url('data:image/svg+xml,${w}')"><div style="text-align:center;margin-bottom:10px"><h3 style="margin:0">${E(SITE.name||'সবুজ কম্পিউটার ট্রেনিং সেন্টার')}</h3><div class="sm">উত্তরপত্র — ${E(a.examTitle)}</div><div class="sm">${E(a.name)} · ${E(a.phone)}</div></div>${it.map((x,i)=>`<div class="si"><b>${bn(i+1)}। ${E(x.q)}</b>${x.t=='M'?x.o.map((o,j)=>`<div class="${j==x.a?'cr':''}" style="padding:3px 0 3px 12px">${'কখগঘঙচ'[j]}) ${E(o)}${j==x.a?' ✔':''}</div>`).join(''):`<div class="cr" style="padding:4px 0 0 12px">${E(x.ans||'—')}</div>`}</div>`).join('')}<div class="sm" style="text-align:center;margin-top:12px">শুধু ${E(a.name)}-এর ব্যক্তিগত ব্যবহারের জন্য। শেয়ার করা নিষিদ্ধ।</div></div></div>`;scrollTo(0,0)}
  catch(e){toast('উত্তরপত্র খোলা যায়নি — অনুমোদনের অপেক্ষা করুন');home()}}
@@ -364,8 +371,8 @@ async function admin(){HT++;
   EX=eS.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
  }catch(e){app.innerHTML='<div class="w"><div class="card bad">অনুমতি নেই বা লোড ব্যর্থ: '+E(e.message)+'<br><button onclick="logout()">লগআউট</button></div></div>';return}
  app.innerHTML=`<div class="w"><div class="row sp" style="margin-bottom:10px"><b>অ্যাডমিন প্যানেল</b><button class="d" onclick="logout()">লগআউট</button></div>
- <div class="tabs">${[['o','ওভারভিউ'],['q','প্রশ্নব্যাংক'],['e','পরীক্ষা'],['r','ফলাফল'],['p','পেমেন্ট'+(OR.some(o=>o.status=='pending')?' 🔴'+bn(OR.filter(o=>o.status=='pending').length):'')],['s','সেটিংস']].map(([k,v])=>`<button class="${tab==k?'':'s'}" onclick="tab='${k}';admin()">${v}</button>`).join('')}</div><div id="tb"></div></div>`;
- ({o:tO,q:tQ,e:tE,r:tR,p:tP,s:tS})[tab]();
+ <div class="tabs">${[['o','ওভারভিউ'],['q','প্রশ্নব্যাংক'],['e','পরীক্ষা'],['r','ফলাফল'],['p','পেমেন্ট'+(OR.some(o=>o.status=='pending')?' 🔴'+bn(OR.filter(o=>o.status=='pending').length):'')],['k','শিট স্টোর'],['s','সেটিংস']].map(([k,v])=>`<button class="${tab==k?'':'s'}" onclick="tab='${k}';admin()">${v}</button>`).join('')}</div><div id="tb"></div></div>`;
+ ({o:tO,q:tQ,e:tE,r:tR,p:tP,s:tS,k:tK})[tab]();
 }
 const login=async()=>{try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value);admin()}catch(e){toast('ইমেইল বা পাসওয়ার্ড ভুল')}};
 const logout=async()=>{await signOut(auth);location.hash='';route()};
@@ -396,9 +403,9 @@ async function cln(){const d=dups();if(!d.length||!confirm(bn(d.length)+'টি 
 function tE(){
  $('#tb').innerHTML=`<div class="card"><b>নতুন পরীক্ষা তৈরি</b><label>পরীক্ষার নাম</label><input id="et" placeholder="যেমন: মক টেস্ট – ০১"><label>সময় (মিনিট)</label><input id="em2" type="number" value="25">
  <div class="row sp"><span id="cnt" class="bd">নির্বাচিত: ০</span><button class="s" onclick="auto20()">অটো ২০টি (সহজ→কঠিন)</button></div>
- <div style="max-height:320px;overflow:auto;margin:8px 0">${QB.map(x=>`<label style="display:flex;gap:8px;align-items:flex-start;color:var(--t);font-weight:400;padding:6px 0;border-bottom:1px solid var(--b)"><input type="checkbox" class="ck" value="${x.id}" onchange="cc()" style="width:auto;margin:4px 0"><span><span class="bd ${x.l>1?'w'+x.l:''}">${LV[x.l]}</span> <span class="bd">${x.t=='M'?'MCQ':'বড়'}</span> ${E(x.q)}</span></label>`).join('')||'<div class="sm">আগে প্রশ্নব্যাংকে প্রশ্ন যোগ করুন।</div>'}</div>
+ <div class="pick">${QB.map(x=>`<label style="display:flex;gap:8px;align-items:flex-start;color:var(--t);font-weight:400;padding:6px 0;border-bottom:1px solid var(--b)"><input type="checkbox" class="ck" value="${x.id}" onchange="cc()" style="width:auto;margin:4px 0"><span><span class="bd ${x.l>1?'w'+x.l:''}">${LV[x.l]}</span> <span class="bd">${x.t=='M'?'MCQ':'বড়'}</span> ${E(x.q)}</span></label>`).join('')||'<div class="sm">আগে প্রশ্নব্যাংকে প্রশ্ন যোগ করুন।</div>'}</div>
  <button onclick="mkE()">পরীক্ষা তৈরি করুন</button></div>
- ${EX.map((e,i)=>`<div class="card"><div class="row sp"><div><b>${E(e.title)}</b> <span class="bd">${e.active?'চালু':'বন্ধ'}</span><div class="sm">${bn(e.qids.length)}টি প্রশ্ন · ${bn(e.mins)} মিনিট</div></div><div class="row"><button class="s" onclick="tg('${e.id}',${!e.active})">${e.active?'বন্ধ করুন':'চালু করুন'}</button><button class="s" onclick="tab='r';window.RX='${e.id}';admin()">ফলাফল</button><button class="s" onclick="editE(${i})">এডিট</button><button class="d" onclick="delE('${e.id}')">মুছুন</button></div></div></div>`).join('')}`;
+ ${EX.map((e,i)=>`<div class="card"><div class="row sp"><div><b>${E(e.title)}</b> <span class="bd">${e.active?'চালু':'বন্ধ'}</span><div class="sm">${bn(e.qids.length)}টি প্রশ্ন · ${bn(e.mins)} মিনিট</div></div><div class="acts"><button class="s" onclick="tg('${e.id}',${!e.active})">${e.active?'বন্ধ করুন':'চালু করুন'}</button><button class="s" onclick="tab='r';window.RX='${e.id}';admin()">ফলাফল</button><button class="s" onclick="editE(${i})">এডিট</button><button class="d" onclick="delE('${e.id}')">মুছুন</button></div></div></div>`).join('')}<button class="s" onclick="orphan()">🧹 মোছা পরীক্ষার পুরনো ডাটা পরিষ্কার</button>`;
 }
 const cc=()=>$('#cnt').textContent='নির্বাচিত: '+bn(document.querySelectorAll('.ck:checked').length);
 function auto20(){const ck=[...document.querySelectorAll('.ck')];ck.forEach(c=>c.checked=false);const by=l=>QB.filter(x=>x.l==l).sort(()=>Math.random()-.5);
@@ -410,7 +417,10 @@ async function mkE(){
  const xr=await addDoc(collection(db,'exams'),{title,mins,qids,active:true,ts:Date.now()});await ek(xr.id,qids);toast('পরীক্ষা চালু হয়েছে');admin();
 }
 const tg=async(id,v)=>{await updateDoc(doc(db,'exams',id),{active:v});admin()};
-const delE=async id=>{if(confirm('পরীক্ষা মুছবেন? (ফলাফল থাকবে)')){await deleteDoc(doc(db,'exams',id));await deleteDoc(doc(db,'examkeys',id)).catch(()=>{});await deleteDoc(doc(db,'sheets',id)).catch(()=>{});admin()}};
+const wipe=async refs=>{for(let i=0;i<refs.length;i+=400){const b=writeBatch(db);refs.slice(i,i+400).forEach(r=>b.delete(r));await b.commit()}};
+const delE=async id=>{if(!confirm('পরীক্ষাটি স্থায়ীভাবে মুছবেন?'))return;const all=confirm('শিক্ষার্থীদের এই পরীক্ষার ফলাফলও মুছবেন?\nOK = মুছুন, Cancel = রেখে দিন');load();
+ try{const refs=[doc(db,'exams',id),doc(db,'examkeys',id),doc(db,'boards',id)];if(!OR.some(o=>o.examId==id&&o.status!='rejected'))refs.push(doc(db,'sheets',id));if(all)(await ld(id)).forEach(a=>refs.push(doc(db,'attempts',a.id)));await wipe(refs);localStorage.removeItem('exc');toast('মুছে ফেলা হয়েছে')}catch(e){toast('মোছা যায়নি: '+(e.code||e.message))}admin()};
+async function orphan(){if(!confirm('মুছে ফেলা পরীক্ষাগুলোর পুরনো সব ফলাফল মুছবেন?'))return;load();try{const ids=new Set(EX.map(e=>e.id)),d=(await getDocs(collection(db,'attempts'))).docs.filter(x=>!ids.has(x.data().examId));await wipe(d.map(x=>x.ref));toast(bn(d.length)+'টি মুছে ফেলা হয়েছে')}catch(e){toast('ব্যর্থ: '+e.code)}admin()}
 const ld=async id=>(await getDocs(query(collection(db,'attempts'),where('examId','==',id)))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.ver?b.score:0)+(b.wt||0))-((a.ver?a.score:0)+(a.wt||0)));
 async function tR(){
  const id=window.RX||EX[0]?.id;
@@ -445,7 +455,7 @@ async function pubE(id,silent){const ex=EX.find(e=>e.id==id);if(!ex)return;const
  const ds=(await getDocs(query(collection(db,'attempts'),where('examId','==',id)))).docs.filter(d=>{const a=d.data();return(!silent||!a.ver)&&(a.status=='done'||Date.now()>a.startMs+ex.mins*60000+60000)});let n=0;
  for(const d of ds){const a=d.data(),A=a.ans||{};let ok=0,m=0;const rev=qs.map(q=>{const u=A[q.id];if(q.t=='M'){m++;const c=u===q.a;if(c)ok++;return{q:q.q,t:'M',u:u==null?'':q.o[u],c:q.o[q.a]??'',ok:c}}return{q:q.q,t:'W',u:u||'',c:q.ans||''}});await updateDoc(d.ref,{status:'done',score:ok,mcq:m,total:qs.length,rev,ver:true,late:(a.endMs||Date.now())>a.startMs+ex.mins*60000+90000});n++}
  if(!silent){toast(bn(n)+' জনের ফলাফল যাচাই হয়েছে');admin()}}
-const editE=i=>{const e=EX[i];modal(`<b>পরীক্ষা এডিট</b><label>নাম</label><input id="xt" value="${E(e.title)}"><label>সময় (মিনিট)</label><input id="xm" type="number" value="${e.mins}"><div style="max-height:300px;overflow:auto">${QB.map(x=>`<label style="display:flex;gap:8px;color:var(--t);font-weight:400;padding:5px 0"><input type="checkbox" class="xk" value="${x.id}" ${e.qids.includes(x.id)?'checked':''} style="width:auto;margin:4px 0"><span>${E(x.q)}</span></label>`).join('')}</div><button onclick="saveE(${i})" style="margin-right:8px">সেভ</button>`)};
+const editE=i=>{const e=EX[i];modal(`<b>পরীক্ষা এডিট</b><label>নাম</label><input id="xt" value="${E(e.title)}"><label>সময় (মিনিট)</label><input id="xm" type="number" value="${e.mins}"><div class="pick">${QB.map(x=>`<label style="display:flex;gap:8px;color:var(--t);font-weight:400;padding:5px 0"><input type="checkbox" class="xk" value="${x.id}" ${e.qids.includes(x.id)?'checked':''} style="width:auto;margin:4px 0"><span>${E(x.q)}</span></label>`).join('')}</div><button onclick="saveE(${i})" style="margin-right:8px">সেভ</button>`)};
 const saveE=async i=>{const qids=[...document.querySelectorAll('.xk:checked')].map(c=>c.value),title=$('#xt').value.trim(),mins=+$('#xm').value;if(!title||!(mins>0)||!qids.length)return toast('নাম, সময় ও প্রশ্ন দিন');await updateDoc(doc(db,'exams',EX[i].id),{title,mins,qids});await ek(EX[i].id,qids);md0();toast('আপডেট হয়েছে');admin()};
 const wmUI=(a,i)=>{const w=a.rev.filter(x=>x.t=='W');return w.length?`<div class="card"><b>✍️ বড় প্রশ্নে নম্বর দিন (প্রতিটি ১০-এর মধ্যে)</b>${w.map((x,k)=>`<div class="sm" style="margin-top:6px">${E(x.q)}</div><input type="number" min="0" max="10" class="wmi" value="${(a.wm||[])[k]??''}">`).join('')}<button onclick="saveW(${i})">নম্বর সেভ</button></div>`:''};
 const saveW=async i=>{const a=AT[i],wm=[...document.querySelectorAll('.wmi')].map(v=>Math.min(10,Math.max(0,+v.value||0))),wt=wm.reduce((s,x)=>s+x,0);await updateDoc(doc(db,'attempts',a.id),{wm,wt});a.wm=wm;a.wt=wt;toast('নম্বর সেভ হয়েছে')};
@@ -454,18 +464,58 @@ function tO(){const c=l=>QB.filter(x=>x.l==l).length;$('#tb').innerHTML=`<div cl
 <div class="card"><b>প্রশ্নব্যাংক</b><div class="row" style="margin-top:8px"><span class="bd">সহজ ${bn(c(1))}</span><span class="bd w2">মাঝারি ${bn(c(2))}</span><span class="bd w3">কঠিন ${bn(c(3))}</span><span class="bd">MCQ ${bn(QB.filter(x=>x.t=='M').length)}</span><span class="bd">বড় ${bn(QB.filter(x=>x.t=='W').length)}</span></div>${QB.length?'':'<div class="sm" style="margin-top:8px">প্রশ্নব্যাংক খালি। "প্রশ্নব্যাংক" ট্যাবে গিয়ে শিটের সব প্রশ্ন লোড করুন।</div>'}</div>
 <div class="card"><b>স্টুডেন্টদের লিংক</b><div class="sm" style="margin:6px 0 10px">${E(location.origin+location.pathname)}</div><div class="row"><button onclick="tab='e';admin()">নতুন পরীক্ষা</button><button class="s" onclick="tab='r';admin()">ফলাফল</button></div></div>`}
 function tP(){const f=window.PF||'pending',L=OR.filter(o=>f=='all'||o.status==f),rv=OR.filter(o=>o.status=='approved').reduce((t,o)=>t+(+o.amount||0),0),ST={pending:'অপেক্ষমাণ',approved:'অনুমোদিত',rejected:'বাতিল'};
- $('#tb').innerHTML=`<div class="card"><div class="row"><span class="bd w2">অপেক্ষমাণ ${bn(OR.filter(o=>o.status=='pending').length)}</span><span class="bd">অনুমোদিত ${bn(OR.filter(o=>o.status=='approved').length)}</span><span class="bd">মোট আয় ৳${bn(rv)}</span></div><select onchange="PF=this.value;tP()" style="margin-top:10px">${[['pending','অপেক্ষমাণ'],['approved','অনুমোদিত'],['rejected','বাতিল'],['all','সব']].map(([v,t])=>`<option value="${v}" ${v==f?'selected':''}>${t}</option>`).join('')}</select><div class="sm">বিকাশ অ্যাপে TrxID ও পরিমাণ মিলিয়ে তারপর অনুমোদন দিন।</div></div>
- ${L.map(o=>`<div class="card"><div class="row sp"><b>${E(o.name)} · ${E(o.phone)}</b><span class="bd ${o.status=='pending'?'w2':o.status=='rejected'?'w3':''}">${ST[o.status]}</span></div><div class="sm">${E(o.examTitle)} · ${dt(o.ts)}</div><div style="margin:8px 0">TrxID: <b>${E(o.trx)}</b> · বিকাশ: ${E(o.sender)} · ৳${bn(o.amount)}</div><div class="row">${o.status!='approved'?`<button onclick="ordSt('${o.id}','approved')">✅ অনুমোদন</button>`:''}${o.status!='rejected'?`<button class="d" onclick="ordSt('${o.id}','rejected')">❌ ${o.status=='approved'?'অ্যাক্সেস বাতিল':'বাতিল'}</button>`:''}</div></div>`).join('')||'<div class="card sm">কোনো অনুরোধ নেই।</div>'}`}
+ $('#tb').innerHTML=`<div class="card"><div class="row"><span class="bd w2">অপেক্ষমাণ ${bn(OR.filter(o=>o.status=='pending').length)}</span><span class="bd">অনুমোদিত ${bn(OR.filter(o=>o.status=='approved').length)}</span><span class="bd">মোট আয় ৳${bn(rv)}</span></div><select onchange="PF=this.value;tP()" style="margin-top:10px">${[['pending','অপেক্ষমাণ'],['approved','অনুমোদিত'],['rejected','বাতিল'],['all','সব']].map(([v,t])=>`<option value="${v}" ${v==f?'selected':''}>${t}</option>`).join('')}</select><div class="sm">বিকাশ অ্যাপে TrxID ও পরিমাণ মিলিয়ে তারপর অনুমোদন দিন।</div><input placeholder="নাম, ফোন বা TrxID দিয়ে খুঁজুন" oninput="findO(this.value)"><button class="s" onclick="csvP()">পেমেন্ট রিপোর্ট (CSV)</button></div>
+ ${L.map(o=>`<div class="card po"><div class="row sp"><b>${E(o.name)} · ${E(o.phone)}</b><span class="bd ${o.status=='pending'?'w2':o.status=='rejected'?'w3':''}">${ST[o.status]}</span></div><div class="sm">${E(o.examTitle)} · ${dt(o.ts)}</div><div style="margin:8px 0">TrxID: <b>${E(o.trx)}</b> · বিকাশ: ${E(o.sender)} · ৳${bn(o.amount)}</div>${contact(`আসসালামু আলাইকুম ${o.name}, "${o.examTitle}" এর পেমেন্ট (TrxID: ${o.trx}) ${o.status=='approved'?'অনুমোদিত হয়েছে। ওয়েবসাইটে গিয়ে ডাউনলোড করুন।':'সম্পর্কে জানাচ্ছি।'}`,o.phone)}<div class="row">${o.status!='approved'?`<button onclick="ordSt('${o.id}','approved')">✅ অনুমোদন</button>`:''}${o.status!='rejected'?`<button class="d" onclick="ordSt('${o.id}','rejected')">❌ ${o.status=='approved'?'অ্যাক্সেস বাতিল':'বাতিল'}</button>`:''}</div></div>`).join('')||'<div class="card sm">কোনো অনুরোধ নেই।</div>'}`}
 async function ordSt(id,st){try{await updateDoc(doc(db,'orders',id),{status:st,ats:Date.now()});OR.find(x=>x.id==id).status=st;toast('আপডেট হয়েছে');tP()}catch(e){toast('ব্যর্থ: '+e.code)}}
 function tS(){const v=k=>E(SITE[k]??''),ck=(k,d)=>(SITE[k]??d)!==false?'checked':'';
  $('#tb').innerHTML=`<div class="card"><b>🏫 প্রতিষ্ঠান</b><label>নাম</label><input id="sn" value="${v('name')}" placeholder="সবুজ কম্পিউটার ট্রেনিং সেন্টার"><label>লোগো (ছবি আপলোড)</label><input id="sl" type="file" accept="image/*" onchange="lg(this)"><div id="lp2">${SITE.logo?`<img src="${SITE.logo}" style="height:64px;border-radius:10px">`:''}</div><button class="d" onclick="rl()" style="margin:8px 0">লোগো সরান</button><label>থিম রং</label><input id="sc2" type="color" value="${SITE.color||'#059669'}" style="height:48px;padding:4px"></div>
  <div class="card"><b>🏠 হোম পেজ</b><label>হিরো শিরোনাম</label><input id="sh" value="${v('hero')}"><label>হিরো বর্ণনা</label><textarea id="ss2" rows="2">${v('sub')}</textarea><label>নোটিশ (ফাঁকা রাখলে দেখাবে না)</label><input id="sno" value="${v('notice')}"><label>ফুটার লেখা</label><input id="sf" value="${v('foot')}"></div>
  <div class="card"><b>📝 পরীক্ষার নিয়ম</b><label>নিয়মের লেখা (ফাঁকা রাখলে ডিফল্ট)</label><textarea id="sr" rows="3">${v('rules')}</textarea><label>সতর্কতার সীমা (এতবার অন্য পেজে গেলে অটো জমা)</label><input id="sv" type="number" min="1" value="${SITE.maxViol||3}"><label class="ckl"><input type="checkbox" id="si" ${ck('instant',true)}> জমা দেওয়ার সাথে সাথে ফলাফল দেখাবে</label><label class="ckl"><input type="checkbox" id="sa3" ${ck('showAns',true)}> ফ্রি ফলাফলে ভুল প্রশ্নের সঠিক উত্তর দেখাবে</label><div class="sm">"সাথে সাথে ফলাফল" বন্ধ করলে স্টুডেন্ট অ্যাডমিন যাচাইয়ের পরে ফলাফল পাবে (ফলাফল ট্যাব খুললেই যাচাই হয়) এবং উত্তরপত্র সবচেয়ে নিরাপদ থাকে।</div></div>
  <div class="card"><b>📘 উত্তরপত্র বিক্রি (বিকাশ)</b><label class="ckl"><input type="checkbox" id="so" ${ck('sheetOn',true)}> উত্তরপত্র কেনার অপশন চালু</label><label>মূল্য (টাকা)</label><input id="sp" type="number" min="1" value="${SITE.price??20}"><label>বিকাশ নম্বর (Send Money)</label><input id="sb" inputmode="numeric" value="${SITE.bkash||'01724084350'}"><label>অতিরিক্ত নির্দেশনা</label><input id="spn" value="${v('payNote')}" placeholder="যেমন: Reference-এ নিজের নাম লিখুন"></div>
+ <div class="card"><b>📞 অ্যাডমিন যোগাযোগ</b><label>WhatsApp নম্বর</label><input id="swa" inputmode="tel" value="${v('wa')}" placeholder="01XXXXXXXXX"><label>কল করার নম্বর</label><input id="scl" inputmode="tel" value="${v('call')}" placeholder="01XXXXXXXXX"></div>
  <button onclick="ss()">💾 সব সেটিংস সেভ করুন</button>`}
 function lg(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,192,192);SITE.logo=c.toDataURL('image/png');$('#lp2').innerHTML=`<img src="${SITE.logo}" style="height:64px;border-radius:10px">`};im.src=r.result};r.readAsDataURL(f)}
-async function ss(){const g=i=>($('#'+i)?.value||'').trim(),c=i=>$('#'+i)?.checked!==false;Object.assign(SITE,{name:g('sn'),hero:g('sh'),sub:g('ss2'),notice:g('sno'),foot:g('sf'),color:g('sc2')||'#059669',rules:g('sr'),maxViol:Math.max(1,+g('sv')||3),instant:c('si'),showAns:c('sa3'),sheetOn:c('so'),price:+g('sp')>0?+g('sp'):20,bkash:g('sb')||'01724084350',payNote:g('spn')});try{await setDoc(doc(db,'settings','site'),{...SITE});localStorage.setItem('site',JSON.stringify(SITE));brand();toast('সেভ হয়েছে')}catch(e){toast('সেভ ব্যর্থ: Rules চেক করুন')}}
+async function ss(){const g=i=>($('#'+i)?.value||'').trim(),c=i=>$('#'+i)?.checked!==false;Object.assign(SITE,{name:g('sn'),hero:g('sh'),sub:g('ss2'),notice:g('sno'),foot:g('sf'),color:g('sc2')||'#059669',rules:g('sr'),maxViol:Math.max(1,+g('sv')||3),instant:c('si'),showAns:c('sa3'),sheetOn:c('so'),price:+g('sp')>0?+g('sp'):20,bkash:g('sb')||'01724084350',payNote:g('spn'),wa:g('swa'),call:g('scl')});try{await setDoc(doc(db,'settings','site'),{...SITE});localStorage.setItem('site',JSON.stringify(SITE));brand();toast('সেভ হয়েছে')}catch(e){toast('সেভ ব্যর্থ: Rules চেক করুন')}}
 const rl=()=>{SITE.logo='';ss().then(tS)};
+/* ---------- শিট স্টোর ---------- */
+let PR=[];
+const getPR=async()=>PR=(await getDocs(collection(db,'products'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
+async function shopHome(anon){const at=app.querySelectorAll('.sh')[1];if(!at)return;const box=document.createElement('div');at.before(box);
+ try{await getPR()}catch(e){return}
+ const own=Object.values(OM).filter(o=>o.status=='approved'),card=(t,sub,btn)=>`<div class="card row sp"><div><b>${E(t)}</b><div class="sm">${E(sub)}</div></div>${btn}</div>`;
+ const list=PR.filter(p=>p.active&&OM['shop_'+p.id]?.status!='approved');
+ box.innerHTML=(own.length?'<div class="sh">আমার শিট (আজীবন)</div>'+own.map(o=>card(o.examTitle,'কেনা হয়েছে',`<button onclick="${o.examId.startsWith('shop_')?`getF('${o.examId.slice(5)}')`:`sheet('${o.examId}')`}">খুলুন / ডাউনলোড</button>`)).join(''):'')
+ +(list.length?'<div class="sh">শিট কিনুন</div>'+list.map(p=>{const st=OM['shop_'+p.id]?.status;return card(p.title,p.desc||'',st=='pending'?`<button class="s" onclick="waitO('shop_${p.id}')">যাচাই চলছে, অ্যাডমিনকে জানান</button>`:`<button onclick="shopBuy('${p.id}')">৳${bn(p.price)} কিনুন</button>`)}).join(''):'')}
+async function shopBuy(id){const p=PR.find(x=>x.id==id),u=auth.currentUser,f=JSON.parse(localStorage.getItem('prof')||'{}');HT++;
+ const go=(n,ph)=>{window.LAT=window.LAT||{};LAT['shop_'+id]={examTitle:p.title,name:n,phone:ph,price:p.price};buy('shop_'+id)};
+ if(u?.email?.endsWith('@students.sabuj.pro')){await lo();const st=OM['shop_'+id]?.status;if(st=='approved'||st=='pending'){toast(st=='approved'?'আগেই কেনা আছে':'পেমেন্ট যাচাই চলছে');return home()}return go(f.name||'শিক্ষার্থী',u.email.slice(1,12))}
+ app.innerHTML=`<div class="w"><div class="card"><h3>আপনার প্রোফাইল</h3><p class="sm">কেনা শিট এই প্রোফাইলে আজীবন থাকবে।</p><label>নাম</label><input id="kn" value="${E(f.name||'')}"><label>মোবাইল নম্বর</label><input id="kp" inputmode="numeric" maxlength="11" value="${E(f.phone||'')}"><label>পিন (৪-৬ সংখ্যা)</label><input id="kk" type="password" inputmode="numeric" maxlength="6"><div class="acts"><button id="kg">এগিয়ে যান</button><button class="s" onclick="home()">ফিরে যান</button></div></div></div>`;
+ $('#kg').onclick=async()=>{const n=$('#kn').value.trim(),ph=$('#kp').value.trim(),pin=$('#kk').value.trim();if(n.length<3||!/^01\d{9}$/.test(ph)||!/^\d{4,6}$/.test(pin))return toast('নাম, নম্বর ও পিন ঠিকভাবে দিন');try{await sAuth(ph,pin)}catch(e){return toast('পিন ভুল অথবা সংযোগ সমস্যা')}localStorage.setItem('prof',JSON.stringify({...f,name:n,phone:ph}));shopBuy(id)}}
+async function getF(id){toast('ফাইল আনা হচ্ছে…');try{const m=(await getDoc(doc(db,'shopfiles',id))).data();
+ if(m.link){modal(`<h3>আপনার শিট</h3><a href="${E(m.link)}" target="_blank" rel="noopener">ড্রাইভে খুলুন / ডাউনলোড করুন</a><br>`);return}
+ const parts=await Promise.all([...Array(m.n)].map((_,i)=>getDoc(doc(db,'shopfiles',id,'parts',String(i))))),bin=atob(parts.map(x=>x.data().d).join(''));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(bin,c=>c.charCodeAt(0))],{type:m.type}));a.download=m.name;a.click()}catch(e){toast('ফাইল খোলা যায়নি')}}
+async function tK(){try{await getPR()}catch(e){$('#tb').innerHTML='<div class="card bad">নতুন Firestore Rules যোগ করুন।</div>';return}
+ $('#tb').innerHTML=`<div class="card"><h3 id="ph">নতুন শিট</h3><input type="hidden" id="pi"><label>শিরোনাম</label><input id="pt"><label>বিবরণ</label><input id="pd"><label>মূল্য (টাকা)</label><input id="pp" type="number" min="1" value="${SITE.price??20}"><label>ফাইল আপলোড (সর্বোচ্চ ৮ MB)</label><input id="pf" type="file"><label>অথবা ড্রাইভ লিংক</label><input id="pl" type="url" placeholder="https://drive.google.com/…"><label class="ckl"><input type="checkbox" id="pa" checked> স্টোরে দেখাবে</label><button id="ps" onclick="saveP()">সেভ করুন</button></div>`+PR.map(p=>`<div class="card"><b>${E(p.title)}</b><div class="sm">৳${bn(p.price)}, ${p.active?'চালু':'লুকানো'}</div><div class="acts"><button class="s" onclick="editP('${p.id}')">এডিট</button><button class="d" onclick="delP('${p.id}')">মুছুন</button></div></div>`).join('')}
+function editP(id){const p=PR.find(x=>x.id==id);$('#pi').value=id;$('#pt').value=p.title;$('#pd').value=p.desc||'';$('#pp').value=p.price;$('#pa').checked=p.active;$('#ph').textContent='শিট এডিট (ফাইল না দিলে আগেরটাই থাকবে)';scrollTo(0,0)}
+async function saveP(){const old=$('#pi').value,title=$('#pt').value.trim(),price=+$('#pp').value,f=$('#pf').files[0],link=$('#pl').value.trim();
+ if(!title||!(price>0))return toast('শিরোনাম ও মূল্য দিন');if(!old&&!f&&!link)return toast('ফাইল বা লিংক দিন');if(f&&f.size>8e6)return toast('ফাইল ৮ MB-এর বেশি, ড্রাইভ লিংক দিন');if(!f&&link&&!link.startsWith('https://'))return toast('সঠিক লিংক দিন');
+ const r=old?doc(db,'products',old):doc(collection(db,'products')),btn=$('#ps');btn.disabled=true;btn.textContent='সেভ হচ্ছে…';
+ try{if(f){const b64=await new Promise((ok,no)=>{const x=new FileReader();x.onload=()=>ok(x.result.split(',')[1]);x.onerror=no;x.readAsDataURL(f)}),n=Math.ceil(b64.length/7e5);for(let i=0;i<n;i++)await setDoc(doc(db,'shopfiles',r.id,'parts',String(i)),{d:b64.slice(i*7e5,(i+1)*7e5)});await setDoc(doc(db,'shopfiles',r.id),{name:f.name,type:f.type||'application/octet-stream',n})}else if(link)await setDoc(doc(db,'shopfiles',r.id),{link});
+ await setDoc(r,{title,price,desc:$('#pd').value.trim(),active:$('#pa').checked,ts:PR.find(x=>x.id==old)?.ts||Date.now()});toast('সেভ হয়েছে');admin()}catch(e){toast('ব্যর্থ: '+(e.code||e.message));btn.disabled=false;btn.textContent='সেভ করুন'}}
+async function delP(id){const sold=OR.some(o=>o.examId=='shop_'+id&&o.status!='rejected');if(!confirm(sold?'এটি কেউ কিনেছে, তাই শুধু স্টোর থেকে লুকানো হবে। ঠিক আছে?':'শিটটি মুছবেন?'))return;
+ try{if(sold)await updateDoc(doc(db,'products',id),{active:false});else{const q=await getDocs(collection(db,'shopfiles',id,'parts'));await wipe([...q.docs.map(d=>d.ref),doc(db,'shopfiles',id),doc(db,'products',id)])}}catch(e){toast('ব্যর্থ: '+e.code)}admin()}
+Object.assign(window,{orphan,shopBuy,getF,editP,saveP,delP});
+/* ---------- যোগাযোগ ও লাইভ অনুমোদন ---------- */
+const intl=n=>{const d=String(n).replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/\D/g,'');return d.startsWith('0')?'88'+d:d};
+function contact(msg,to){const def=SITE.bkash||'01724084350';return`<div class="ct"><a target="_blank" rel="noopener" href="https://wa.me/${intl(to||SITE.wa||def)}?text=${encodeURIComponent(msg)}">WhatsApp করুন</a><a href="tel:+${intl(to||SITE.call||def)}">কল করুন</a></div>`}
+const payMsg=o=>`আসসালামু আলাইকুম, আমি পেমেন্ট করেছি। অনুগ্রহ করে অনুমোদন দিন।\nবিষয়: ${o.examTitle}\nTrxID: ${o.trx}\nযে নম্বর থেকে: ${o.sender}\nটাকা: ${o.amount}`;
+function waitO(id){const o=OM[id];if(!o)return home();HT++;app.innerHTML=`<div class="w" id="wait"><div class="card" style="text-align:center"><h3>পেমেন্ট জমা হয়েছে</h3><p><b>${E(o.examTitle)}</b><br>TrxID: ${E(o.trx)}</p><p class="sm">দ্রুত অনুমোদনের জন্য অ্যাডমিনকে জানান।</p>${contact(payMsg(o))}<button class="s" onclick="home()">হোমে ফিরুন</button></div></div>`;scrollTo(0,0)}
+let un;onAuthStateChanged(auth,u=>{un?.();un=null;if(!u?.email?.endsWith('@students.sabuj.pro'))return;let first=true;
+ un=onSnapshot(query(collection(db,'orders'),where('uid','==',u.uid)),q=>{if(!first){const c=q.docChanges().find(x=>x.type=='modified');if(c&&(!S||S.done)){const st=c.doc.data().status;OM[c.doc.data().examId]={id:c.doc.id,...c.doc.data()};if(st!='pending'){toast(st=='approved'?'পেমেন্ট অনুমোদিত হয়েছে':'পেমেন্ট বাতিল হয়েছে, অ্যাডমিনের সাথে কথা বলুন');if(app.querySelector('.hero,#wait')&&location.hash!='#admin')home()}}}first=false},()=>{})});
+const findO=v=>document.querySelectorAll('.po').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(v.trim().toLowerCase())?'':'none');
+const csvP=()=>{const rows=[['তারিখ','নাম','ফোন','বিষয়','TrxID','প্রেরক','টাকা','অবস্থা'],...OR.map(o=>[dt(o.ts),o.name,o.phone,o.examTitle,o.trx,o.sender,o.amount,o.status])];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(c=>'"'+String(c??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='payments.csv';a.click()};
+Object.assign(window,{waitO,findO,csvP});
 /* ---------- রাউটিং ---------- */
 function route(){document.body.classList.remove('pr');md0();location.hash=='#admin'?admin():home()}
 Object.assign(window,{lbd,buy,ord,sheet,tP,ordSt,lo,sa,scn,dsel,sa2,dsa,cln,lg,ss,rl,hl,pubE,editE,saveE,saveW,mig,fq,editQ,saveQ,csv,md0,enroll,start,pick,wr,nav,go,fin,home,showRes,login,logout,admin,qtc,addQ,delQ,imp,seed,cc,auto20,mkE,tg,delE,dtl,delA,route});
