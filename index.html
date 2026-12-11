@@ -6,7 +6,7 @@
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#10b981;--g2:#059669;--gd:#064e3b;--bg:#f3f8f5;--c:#fff;--t:#0f1f17;--m:#64748b;--r:#ef4444;--b:#e2ebe6;--sh:0 12px 32px -14px rgba(6,78,59,.28)}
+:root{--p2:#059669;--p1:color-mix(in srgb,var(--p2) 55%,#000);--p3:color-mix(in srgb,var(--p2) 62%,#fff);--g:#10b981;--g2:var(--p2);--gd:#064e3b;--bg:#f3f8f5;--c:#fff;--t:#0f1f17;--m:#64748b;--r:#ef4444;--b:#e2ebe6;--sh:0 12px 32px -14px rgba(6,78,59,.28)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:radial-gradient(800px 380px at 100% -8%,#cfeedd 0,transparent 60%),radial-gradient(600px 300px at -10% 20%,#e3f5ec 0,transparent 60%),var(--bg);color:var(--t);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100vh}
 input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit}
@@ -17,13 +17,13 @@ input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .card{background:var(--c);border:1px solid var(--b);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
 h2,h3,h4{margin:0 0 8px}h3{font-size:18px}
-.hero{background:linear-gradient(135deg,#064e3b 0,#059669 62%,#34d399 100%);color:#fff;border:0;position:relative;overflow:hidden;padding:24px 20px}
+.hero{background:linear-gradient(135deg,var(--p1) 0,var(--p2) 62%,var(--p3) 100%);color:#fff;border:0;position:relative;overflow:hidden;padding:24px 20px}
 .hero:after{content:'';position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
 .hero h2{font-size:24px;line-height:1.35}.hero p{margin:0 0 14px;opacity:.92;line-height:1.7}
 .hl{display:inline-block;font-size:12px;font-weight:600;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:99px;margin-bottom:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips b{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:99px}
 .ex{display:flex;gap:14px;align-items:center}.ei{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);display:grid;place-items:center;font-size:22px;flex:none}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 20px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-weight:600;box-shadow:0 10px 20px -10px rgba(5,150,105,.8);transition:transform .12s,box-shadow .12s,opacity .12s}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 20px;background:linear-gradient(135deg,var(--p2),var(--p3));color:#fff;font-weight:600;box-shadow:0 10px 20px -10px rgba(5,150,105,.8);transition:transform .12s,box-shadow .12s,opacity .12s}
 button:active{transform:scale(.97)}button.s{background:#e9f6ef;color:var(--gd);box-shadow:none}button.d{background:#fee8e8;color:#b91c1c;box-shadow:none}button:disabled{opacity:.45;pointer-events:none}
 input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--b);border-radius:14px;margin:6px 0 12px;background:#fbfdfc;transition:border .15s,box-shadow .15s}
 input:focus,textarea:focus,select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px rgba(16,185,129,.15);background:#fff}
@@ -38,7 +38,7 @@ label{font-size:13px;color:var(--m);font-weight:600}
 .nb button{flex:1}
 .pal{display:flex;flex-wrap:wrap;gap:8px}.pal button{width:40px;height:40px;padding:0;background:#fff;color:var(--t);border:1.5px solid var(--b);border-radius:12px;box-shadow:none}
 .pal button.a{background:var(--g2);color:#fff;border-color:var(--g2)}.pal button.c{outline:3px solid #a7f3d0}
-.tm{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;background:var(--gd);color:#fff;padding:5px 14px;border-radius:99px}.tm.lo{background:var(--r);animation:pl 1s infinite}
+.tm{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;background:var(--p1);color:#fff;padding:5px 14px;border-radius:99px}.tm.lo{background:var(--r);animation:pl 1s infinite}
 @keyframes pl{50%{opacity:.6}}
 .bar{height:8px;background:#e3ece6;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#34d399);border-radius:9px;transition:width .3s}
 #ov{position:fixed;inset:0;background:rgba(4,40,28,.97);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:50;font-size:18px;line-height:1.8}
@@ -51,7 +51,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 8px;
 .ok{color:#047857}.bad{color:#dc2626}.sm{font-size:13px;color:var(--m)}
 .sk{height:120px;background:linear-gradient(90deg,#e8f0ec 25%,#f6faf8 50%,#e8f0ec 75%);background-size:200% 100%;animation:sh 1.2s infinite;border:0;box-shadow:none}
 @keyframes sh{to{background-position:-200% 0}}
-@media print{body{display:none}}
+label.ckl{display:flex;gap:10px;align-items:center;color:var(--t);font-weight:500;padding:6px 0}label.ckl input{width:auto;margin:0}
+.si{padding:12px 0;border-bottom:1px dashed var(--b);line-height:1.7}.si .cr{color:#047857;font-weight:700}
+@media print{body:not(.pr){display:none}body.pr{background:#fff}body.pr .top,body.pr .noprint,body.pr #tt{display:none}body.pr .card{box-shadow:none;border:0}.si{break-inside:avoid}}
 </style></head><body>
 <div class="top"><b id="br">🌿 সবুজ কম্পিউটার ট্রেনিং সেন্টার</b><span id="tr"></span></div>
 <div id="app"><div class="w"><div class="card sk"></div><div class="card sk" style="height:90px"></div><div class="card sk" style="height:90px"></div></div></div><div id="ov"></div><div id="md"></div><div id="tt"></div>
@@ -71,7 +73,8 @@ const modal=h=>{$('#md').innerHTML='<div class="card">'+h+'<button class="s" onc
 const md0=()=>$('#md').style.display='none';
 const dt=ms=>ms?new Date(ms).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'}):'-';
 let S=null,SITE={};
-const brand=()=>{$('#br').innerHTML=(SITE.logo?`<img src="${SITE.logo}" style="height:34px;width:34px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px">`:'🌿 ')+E(SITE.name||'সবুজ কম্পিউটার ট্রেনিং সেন্টার');if(SITE.logo){const l=document.querySelector('link[rel=icon]')||document.head.appendChild(Object.assign(document.createElement('link'),{rel:'icon'}));l.href=SITE.logo}};
+const MV=()=>SITE.maxViol||3;
+const brand=()=>{if(SITE.color)document.documentElement.style.setProperty('--p2',SITE.color);$('#br').innerHTML=(SITE.logo?`<img src="${SITE.logo}" style="height:34px;width:34px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px">`:'🌿 ')+E(SITE.name||'সবুজ কম্পিউটার ট্রেনিং সেন্টার');if(SITE.logo){const l=document.querySelector('link[rel=icon]')||document.head.appendChild(Object.assign(document.createElement('link'),{rel:'icon'}));l.href=SITE.logo}};
 async function loadSite(){try{const d=await getDoc(doc(db,'settings','site'));if(d.exists()){SITE=d.data();localStorage.setItem('site',JSON.stringify(SITE))}}catch(e){}brand()}
 const fail=e=>{app.innerHTML=`<div class="w"><div class="card"><h3 class="bad" style="margin-top:0">সংযোগ ত্রুটি</h3><p>${E(e.code||e.message)}</p><div class="sm">সম্ভাব্য কারণ: (১) Firebase → Authentication → Sign-in method-এ <b>Anonymous</b> ও <b>Email/Password</b> চালু নেই; (২) Authentication → Settings → Authorized domains-এ <b>${E(location.hostname)}</b> যোগ করা হয়নি; (৩) Firestore Rules পাবলিশ করা হয়নি।</div></div></div>`};
 
@@ -207,18 +210,18 @@ const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
 /* ---------- স্টুডেন্ট ---------- */
-async function home(){
+async function home(){document.body.classList.remove('pr');
  load();
  try{
-  const [e1,h1]=await Promise.all([getDocs(query(collection(db,'exams'),where('active','==',true))),getDocs(query(collection(db,'attempts'),where('uid','==',auth.currentUser.uid)))]);const ex=e1.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
+  const [e1,h1]=await Promise.all([getDocs(query(collection(db,'exams'),where('active','==',true))),getDocs(query(collection(db,'attempts'),where('uid','==',auth.currentUser.uid))),lo()]);const ex=e1.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
   const hs=h1.docs.map(d=>d.data()).filter(a=>a.status=='done').sort((a,b)=>b.endMs-a.endMs);
   window.HS=hs;const anon=auth.currentUser.isAnonymous;
   const avg=hs.length?Math.round(hs.reduce((s,a)=>s+(a.mcq?a.score/a.mcq:0),0)/hs.length*100):0;
-  app.innerHTML=`<div class="w"><div class="card hero"><div class="hl">মক টেস্ট পোর্টাল</div><h2>নিজের প্রস্তুতি যাচাই করুন 🎯</h2><p>এনরোল করুন → সময় ধরে পরীক্ষা দিন → সাথে সাথে ফলাফল ও ভুল উত্তরের বিশ্লেষণ দেখুন।</p><div class="chips"><b>⚡ তাৎক্ষণিক ফলাফল</b><b>📊 প্রোগ্রেস ট্র্যাকার</b><b>📱 মোবাইল-ফ্রেন্ডলি</b></div></div>
-  <h3>চলমান পরীক্ষা</h3>${ex.map(e=>`<div class="card ex"><div class="ei">📝</div><div style="flex:1"><b>${E(e.title)}</b><div class="sm">${bn(e.qids.length)}টি প্রশ্ন · ${bn(e.mins)} মিনিট</div></div><button onclick="enroll('${e.id}')">এনরোল</button></div>`).join('')||'<div class="card sm">এখন কোনো পরীক্ষা চালু নেই।</div>'}
+  app.innerHTML=`<div class="w"><div class="card hero"><div class="hl">মক টেস্ট পোর্টাল</div><h2>${E(SITE.hero||'নিজের প্রস্তুতি যাচাই করুন 🎯')}</h2><p>${E(SITE.sub||'এনরোল করুন → সময় ধরে পরীক্ষা দিন → সাথে সাথে ফলাফল ও ভুল উত্তরের বিশ্লেষণ দেখুন।')}</p><div class="chips"><b>⚡ তাৎক্ষণিক ফলাফল</b><b>📊 প্রোগ্রেস ট্র্যাকার</b><b>📱 মোবাইল-ফ্রেন্ডলি</b></div></div>
+  ${SITE.notice?`<div class="card" style="background:#fff8e6;border-color:#fde7a8">📢 ${E(SITE.notice)}</div>`:''}<h3>চলমান পরীক্ষা</h3>${ex.map(e=>`<div class="card ex"><div class="ei">📝</div><div style="flex:1"><b>${E(e.title)}</b><div class="sm">${bn(e.qids.length)}টি প্রশ্ন · ${bn(e.mins)} মিনিট</div></div><button onclick="enroll('${e.id}')">এনরোল</button></div>`).join('')||'<div class="card sm">এখন কোনো পরীক্ষা চালু নেই।</div>'}
   <h3>আমার প্রোগ্রেস</h3>
   ${hs.length?`<div class="card"><div class="row sp"><span>মোট পরীক্ষা: <b>${bn(hs.length)}</b></span><span>গড় ফলাফল: <b>${bn(avg)}%</b></span></div><div class="bar" style="margin-top:8px"><i style="width:${avg}%"></i></div></div>`+hs.map((a,i)=>`<div class="card row sp"><div><b>${E(a.examTitle)}</b><div class="sm">${dt(a.endMs)}</div></div><div class="row"><b class="ok">${a.rev?bn(a.score)+'/'+bn(a.mcq):'অপেক্ষমাণ'}</b><button class="s" onclick="showRes(HS[${i}])">বিস্তারিত</button></div></div>`).join(''):(anon?`<div class="card"><b>🔑 প্রোগ্রেস দেখুন (যেকোনো ডিভাইসে)</b><label>মোবাইল নম্বর</label><input id="lp" inputmode="numeric" maxlength="11"><label>পিন</label><input id="ln" type="password" inputmode="numeric" maxlength="6"><button onclick="hl()">লগইন</button></div>`:'<div class="card sm">এখনো কোনো পরীক্ষা দেওয়া হয়নি।</div>')}
-  ${anon?'':'<div style="text-align:center"><button class="s" onclick="logout()">লগআউট</button></div>'}<p class="sm" style="text-align:center">© সবুজ কম্পিউটার ট্রেনিং সেন্টার, তমালতলা বাজার, বাগাতিপাড়া, নাটোর</p></div>`;
+  ${anon?'':'<div style="text-align:center"><button class="s" onclick="logout()">লগআউট</button></div>'}<p class="sm" style="text-align:center">${E(SITE.foot||'© সবুজ কম্পিউটার ট্রেনিং সেন্টার, তমালতলা বাজার, বাগাতিপাড়া, নাটোর')}</p></div>`;
  }catch(e){app.innerHTML='<div class="w"><div class="card bad">লোড করা যায়নি: '+E(e.message)+'</div></div>'}
 }
 function enroll(id){
@@ -228,7 +231,7 @@ function enroll(id){
  <label>মোবাইল নম্বর (১১ সংখ্যা)</label><input id="p" inputmode="numeric" maxlength="11" value="${E(p.phone||'')}" placeholder="01XXXXXXXXX">
  <label>ব্যাচ / সময়</label><input id="b" value="${E(p.batch||'')}" placeholder="যেমন: সকাল ১০টা - জানুয়ারি ব্যাচ">
  <label>গোপন পিন (৪-৬ সংখ্যা) — প্রথমবার নিজে বানান, পরে একই পিন দিয়ে যেকোনো ডিভাইসে প্রোগ্রেস দেখবেন</label><input id="pn" type="password" inputmode="numeric" maxlength="6" placeholder="••••">
- <div class="card sm" style="background:#fff8e6">⚠️ নিয়ম: পরীক্ষা চলাকালীন অন্য ট্যাব/অ্যাপে গেলে সতর্কতা দেওয়া হবে; ৩ বার হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে। কপি, স্ক্রিনশট ও রাইট-ক্লিক নিষিদ্ধ। একই নম্বর দিয়ে একবারই পরীক্ষা দেওয়া যাবে।</div>
+ <div class="card sm" style="background:#fff8e6">${E(SITE.rules||`⚠️ নিয়ম: পরীক্ষা চলাকালীন অন্য ট্যাব/অ্যাপে গেলে সতর্কতা দেওয়া হবে; ${bn(MV())} বার হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে। কপি, স্ক্রিনশট ও রাইট-ক্লিক নিষিদ্ধ। একই নম্বর দিয়ে একবারই পরীক্ষা দেওয়া যাবে।`)}</div>
  <div class="row"><button onclick="start('${id}')">পরীক্ষা শুরু করুন</button><button class="s" onclick="home()">ফিরে যান</button></div></div></div>`;
 }
 async function start(exId){
@@ -243,7 +246,7 @@ async function start(exId){
   const ex=exS.data(),aid=exId+'_'+auth.currentUser.uid,ref=doc(db,'attempts',aid);
   let a;try{a=await getDoc(ref)}catch(e){toast('এই নম্বর দিয়ে অন্য ডিভাইসে আগেই অংশগ্রহণ করা হয়েছে');return home()}
   let d;
-  if(a.exists()){d=a.data();if(d.status=='done'){toast('এই পরীক্ষা আপনি আগেই দিয়েছেন');return showRes(d)}}
+  if(a.exists()){d=a.data();if(d.status=='done'){await lo();toast('এই পরীক্ষা আপনি আগেই দিয়েছেন');return showRes(d)}}
   else{d={uid:auth.currentUser.uid,examId:exId,examTitle:ex.title,name,phone,batch,status:'running',startMs:Date.now(),ans:{},viol:0,total:ex.qids.length};await setDoc(ref,d)}
   const qs=(await Promise.all(ex.qids.map(i=>getDoc(doc(db,'questions',i))))).filter(s=>s.exists()).map(s=>({id:s.id,...s.data()}));
   if(!qs.length){toast('প্রশ্ন পাওয়া যায়নি');return home()}
@@ -277,7 +280,7 @@ function guards(){
  ['contextmenu','paste','drop','dragstart'].forEach(ev=>document.addEventListener(ev,stop,o));['copy','cut','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.tagName!='TEXTAREA')stop(e)},o));
  document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key=='F12'||e.key=='PrintScreen'||(e.ctrlKey||e.metaKey)&&(k=='v'||['c','p','s','u','a','x'].includes(k)&&e.target.tagName!='TEXTAREA'))stop(e)},o);
  document.addEventListener('keyup',e=>{if(e.key=='PrintScreen'){navigator.clipboard?.writeText('').catch(()=>{});leave()}},o);
- const leave=()=>{if(S.away||S.done)return;S.away=1;S.viol++;sv();ov.style.display='flex';ov.innerHTML=S.viol>=3?'৩ বার নিয়ম ভঙ্গ হয়েছে। পরীক্ষা জমা হচ্ছে…':`⚠️ আপনি পরীক্ষার পেজ ছেড়েছেন।<br>সতর্কতা ${bn(S.viol)}/৩ — ৩ বার হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে।`;if(S.viol>=3)submit(true)};
+ const leave=()=>{if(S.away||S.done)return;S.away=1;S.viol++;sv();ov.style.display='flex';ov.innerHTML=S.viol>=MV()?'নিয়ম ভঙ্গের সীমা শেষ। পরীক্ষা জমা হচ্ছে…':`⚠️ আপনি পরীক্ষার পেজ ছেড়েছেন।<br>সতর্কতা ${bn(S.viol)}/${bn(MV())} — ${bn(MV())} বার হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে।`;if(S.viol>=MV())submit(true)};
  const back=()=>{if(!S.away||S.done)return;if(document.hidden)return;S.away=0;setTimeout(()=>{if(!S.away)ov.style.display='none'},1500)};
  document.addEventListener('visibilitychange',()=>document.hidden?leave():back(),o);
  addEventListener('blur',leave,o);addEventListener('focus',back,o);
@@ -287,15 +290,16 @@ async function submit(auto){
  if(S.done)return;S.done=1;clearInterval(S.t);S.ac.abort();$('#ov').style.display='none';$('#tr').innerHTML='';load();
  const res={status:'done',ans:S.A,endMs:Date.now(),viol:S.viol,auto:!!auto};let d={...S.d,...res};
  try{await updateDoc(S.ref,res);
+  if(SITE.instant===false){showRes(d);return}
   const k=(await getDoc(doc(db,'examkeys',S.d.examId))).data().k;let ok=0,m=0;
   const rev=S.Q.map(q=>{const u=S.A[q.id],K=k[q.id]||{};if(q.t=='M'){m++;const c=u===K.a;if(c)ok++;return{q:q.q,t:'M',u:u==null?'':q.o[u],c:q.o[K.a]??'',ok:c}}return{q:q.q,t:'W',u:u||'',c:K.ans||''}});
   const gr={score:ok,mcq:m,total:S.Q.length,rev};await updateDoc(S.ref,gr);d={...d,...gr}
  }catch(e){toast('ফলাফল আনতে সমস্যা — অ্যাডমিন যাচাই করলে দেখতে পাবেন')}
  showRes(d)}
-function revHtml(rev){
+function revHtml(rev,hide){
  const w=rev.filter(x=>x.t=='M'&&!x.ok),wr=rev.filter(x=>x.t=='W');
- return `${w.length?'<h4>❌ ভুল উত্তরগুলো ('+bn(w.length)+')</h4>'+w.map(x=>`<div class="card"><b>${E(x.q)}</b><div class="bad">আপনার উত্তর: ${E(x.u)||'দেওয়া হয়নি'}</div><div class="ok">সঠিক উত্তর: ${E(x.c)}</div></div>`).join(''):'<div class="card ok">🎉 সব MCQ সঠিক!</div>'}
- ${wr.length?'<h4>✍️ বড় প্রশ্নের আদর্শ উত্তর</h4>'+wr.map(x=>`<div class="card"><b>${E(x.q)}</b><div class="sm">আপনার উত্তর: ${E(x.u)||'দেওয়া হয়নি'}</div><div class="ok">আদর্শ উত্তর: ${E(x.c)}</div></div>`).join(''):''}`;
+ return `${w.length?'<h4>❌ ভুল উত্তরগুলো ('+bn(w.length)+')</h4>'+w.map(x=>`<div class="card"><b>${E(x.q)}</b><div class="bad">আপনার উত্তর: ${E(x.u)||'দেওয়া হয়নি'}</div>${hide?'<div class="sm">🔒 সঠিক উত্তর দেখতে উত্তরপত্র নিন</div>':`<div class="ok">সঠিক উত্তর: ${E(x.c)}</div>`}</div>`).join(''):'<div class="card ok">🎉 সব MCQ সঠিক!</div>'}
+ ${wr.length?'<h4>✍️ বড় প্রশ্নের আদর্শ উত্তর</h4>'+wr.map(x=>`<div class="card"><b>${E(x.q)}</b><div class="sm">আপনার উত্তর: ${E(x.u)||'দেওয়া হয়নি'}</div>${hide?'<div class="sm">🔒 আদর্শ উত্তর উত্তরপত্রে পাবেন</div>':`<div class="ok">আদর্শ উত্তর: ${E(x.c)}</div>`}</div>`).join(''):''}`;
 }
 function showRes(d){
  if(!d.rev){app.innerHTML=`<div class="w"><div class="card" style="text-align:center"><h3>✅ পরীক্ষা জমা হয়েছে</h3><p>ফলাফল প্রকাশ হলে হোম পেজের "আমার প্রোগ্রেস" অংশে দেখতে পাবেন।</p><button onclick="home()">হোমে ফিরুন</button></div></div>`;return}
@@ -305,24 +309,47 @@ function showRes(d){
  <div class="ring" style="background:conic-gradient(${col} ${p*3.6}deg,#e3ece6 0)"><span style="background:#fff;border-radius:50%;width:98px;height:98px;display:grid;place-items:center">${bn(p)}%</span></div>
  <b style="color:${col}">${p>=80?'চমৎকার! 🏆':p>=60?'ভালো হয়েছে 👍':p>=40?'আরও অনুশীলন দরকার':'আবার চেষ্টা করুন 💪'}</b><div class="row" style="justify-content:center;gap:18px;margin-top:6px"><span class="ok">✔ সঠিক ${bn(d.score)}</span><span class="bad">✘ ভুল ${bn(d.mcq-d.score-un)}</span><span class="sm">○ বাকি ${bn(un)}</span></div>
  ${d.wt!=null?`<div class="sm">✍️ বড় প্রশ্নের নম্বর: ${bn(d.wt)}/${bn(10*d.rev.filter(x=>x.t=='W').length)}</div>`:''}<div class="sm" style="margin-top:6px">${E(d.name)} · ${E(d.batch)}${d.auto?' · স্বয়ংক্রিয় জমা':''}</div></div>
- ${revHtml(d.rev||[])}<button onclick="home()">হোমে ফিরুন</button></div>`;
+ ${revHtml(d.rev||[],SITE.showAns===false)}${sheetBlock(d)}<button onclick="home()">হোমে ফিরুন</button></div>`;
  scrollTo(0,0);
 }
 
+async function lo(){OM={};try{(await getDocs(query(collection(db,'orders'),where('uid','==',auth.currentUser.uid)))).docs.forEach(x=>OM[x.data().examId]={id:x.id,...x.data()})}catch(e){}}
+function sheetBlock(d){window.LAT=window.LAT||{};LAT[d.examId]=d;if(SITE.sheetOn===false)return'';const o=OM[d.examId],pr=SITE.price??20;
+ if(!o||o.status=='rejected')return`<div class="card"><b>📘 পূর্ণাঙ্গ উত্তরপত্র</b><div class="sm" style="margin:6px 0 10px">পরীক্ষার সব প্রশ্নের সঠিক উত্তরসহ প্রিন্টযোগ্য উত্তরপত্র মাত্র <b>${bn(pr)} টাকায়</b>।${o?'<br><span class="bad">আগের অনুরোধ বাতিল হয়েছে। সঠিক ট্রানজেকশন আইডি দিয়ে আবার চেষ্টা করুন।</span>':''}</div><button onclick="buy('${d.examId}')">উত্তরপত্র কিনুন</button></div>`;
+ if(o.status=='pending')return`<div class="card">⏳ <b>পেমেন্ট যাচাই চলছে</b><div class="sm">TrxID: ${E(o.trx)} — অ্যাডমিন অনুমোদন দিলে উত্তরপত্র খুলে যাবে। হোমে এসে আবার দেখুন।</div></div>`;
+ return`<div class="card"><b>✅ উত্তরপত্র আনলক হয়েছে</b><br><button style="margin-top:10px" onclick="sheet('${d.examId}')">📘 উত্তরপত্র দেখুন</button></div>`}
+function buy(examId){const pr=SITE.price??20,no=SITE.bkash||'01724084350',p=JSON.parse(localStorage.getItem('prof')||'{}');
+ app.innerHTML=`<div class="w"><div class="card"><h3 style="margin-top:0">📘 উত্তরপত্র কিনুন</h3><div class="card" style="background:#fff0f6;border-color:#ffd0e3"><b>বিকাশ — Send Money</b><div style="font-size:24px;font-weight:700;margin:6px 0">${E(no)}</div><div class="sm">এই নম্বরে <b>Send Money</b> করুন, পরিমাণ: <b>${bn(pr)} টাকা</b>। তারপর নিচে TrxID দিন।</div><button class="s" style="margin-top:8px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${E(no)}');toast('নম্বর কপি হয়েছে')">নম্বর কপি করুন</button></div>${SITE.payNote?`<div class="sm" style="margin-bottom:10px">${E(SITE.payNote)}</div>`:''}
+ <label>যে বিকাশ নম্বর থেকে পাঠিয়েছেন</label><input id="bs" inputmode="numeric" maxlength="11" value="${E(p.phone||'')}"><label>ট্রানজেকশন আইডি (TrxID)</label><input id="bt" maxlength="12" placeholder="যেমন: 9AB1C2D3E4" style="text-transform:uppercase">
+ <div class="row"><button onclick="ord('${examId}')">জমা দিন</button><button class="s" onclick="home()">ফিরে যান</button></div></div></div>`}
+async function ord(examId){const sd=$('#bs').value.trim(),trx=$('#bt').value.trim().toUpperCase(),at=(window.LAT||{})[examId];
+ if(!/^01\d{9}$/.test(sd))return toast('সঠিক বিকাশ নম্বর দিন');if(!/^[A-Z0-9]{8,12}$/.test(trx))return toast('সঠিক TrxID দিন');if(!at)return toast('আগে পরীক্ষার ফলাফল খুলুন');
+ const uid=auth.currentUser.uid,id=examId+'_'+uid,old=OM[examId];load();
+ try{const b=writeBatch(db),t=Date.now();
+  if(old)b.update(doc(db,'orders',id),{trx,sender:sd,status:'pending',ts:t});
+  else b.set(doc(db,'orders',id),{uid,examId,examTitle:at.examTitle,name:at.name,phone:at.phone,sender:sd,trx,amount:SITE.price??20,status:'pending',ts:t});
+  b.set(doc(db,'trxs',trx),{uid,ts:t});await b.commit();toast('জমা হয়েছে — অনুমোদনের অপেক্ষা করুন')}
+ catch(e){toast('এই TrxID আগেই ব্যবহৃত হয়েছে অথবা সমস্যা হয়েছে')}
+ home()}
+async function sheet(examId){load();
+ try{const uid=auth.currentUser.uid,[sd,ad]=await Promise.all([getDoc(doc(db,'sheets',examId)),getDoc(doc(db,'attempts',examId+'_'+uid))]);const it=sd.data().items,a=ad.data(),nm=(a.name+' · '+a.phone).replace(/['"<>&]/g,''),w=encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><text x="10" y="120" transform="rotate(-25 160 110)" font-size="15" fill="rgba(0,0,0,.08)" font-family="sans-serif">${nm}</text></svg>`);
+  document.body.classList.add('pr');
+  app.innerHTML=`<div class="w"><div class="row sp noprint" style="margin-bottom:12px"><button class="s" onclick="home()">← ফিরুন</button><button onclick="print()">🖨 প্রিন্ট / PDF সেভ</button></div><div class="card" style="background-image:url('data:image/svg+xml,${w}')"><div style="text-align:center;margin-bottom:10px"><h3 style="margin:0">${E(SITE.name||'সবুজ কম্পিউটার ট্রেনিং সেন্টার')}</h3><div class="sm">উত্তরপত্র — ${E(a.examTitle)}</div><div class="sm">${E(a.name)} · ${E(a.phone)}</div></div>${it.map((x,i)=>`<div class="si"><b>${bn(i+1)}। ${E(x.q)}</b>${x.t=='M'?x.o.map((o,j)=>`<div class="${j==x.a?'cr':''}" style="padding:3px 0 3px 12px">${'কখগঘঙচ'[j]}) ${E(o)}${j==x.a?' ✔':''}</div>`).join(''):`<div class="cr" style="padding:4px 0 0 12px">${E(x.ans||'—')}</div>`}</div>`).join('')}<div class="sm" style="text-align:center;margin-top:12px">শুধু ${E(a.name)}-এর ব্যক্তিগত ব্যবহারের জন্য। শেয়ার করা নিষিদ্ধ।</div></div></div>`;scrollTo(0,0)}
+ catch(e){toast('উত্তরপত্র খোলা যায়নি — অনুমোদনের অপেক্ষা করুন');home()}}
 /* ---------- অ্যাডমিন ---------- */
-let tab='q',QB=[],EX=[];
+let OR=[],OM={},tab='o',QB=[],EX=[];
 async function admin(){
  const u=auth.currentUser;
  if(!u||u.isAnonymous){app.innerHTML=`<div class="w"><div class="card"><h3 style="margin-top:0">🔐 অ্যাডমিন লগইন</h3><label>ইমেইল</label><input id="em" type="email"><label>পাসওয়ার্ড</label><input id="pw" type="password"><button onclick="login()">লগইন</button> <button class="s" onclick="location.hash='';route()">স্টুডেন্ট পেজ</button></div></div>`;return}
  load();
  try{
-  const [kS,qS,eS]=await Promise.all([getDocs(collection(db,'keys')),getDocs(collection(db,'questions')),getDocs(collection(db,'exams'))]);const K=new Map(kS.docs.map(d=>[d.id,d.data()]));
+  const [kS,qS,eS,oS]=await Promise.all([getDocs(collection(db,'keys')),getDocs(collection(db,'questions')),getDocs(collection(db,'exams')),getDocs(collection(db,'orders'))]);OR=oS.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);const K=new Map(kS.docs.map(d=>[d.id,d.data()]));
   QB=qS.docs.map(d=>{const r=d.data();return{id:d.id,...r,leg:r.a!==undefined,...(K.get(d.id)||{})}}).sort((a,b)=>a.l-b.l||a.ts-b.ts);
   EX=eS.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
  }catch(e){app.innerHTML='<div class="w"><div class="card bad">অনুমতি নেই বা লোড ব্যর্থ: '+E(e.message)+'<br><button onclick="logout()">লগআউট</button></div></div>';return}
  app.innerHTML=`<div class="w"><div class="row sp" style="margin-bottom:10px"><b>অ্যাডমিন প্যানেল</b><button class="d" onclick="logout()">লগআউট</button></div>
- <div class="tabs">${[['q','প্রশ্নব্যাংক'],['e','পরীক্ষা'],['r','ফলাফল'],['s','সেটিংস']].map(([k,v])=>`<button class="${tab==k?'':'s'}" onclick="tab='${k}';admin()">${v}</button>`).join('')}</div><div id="tb"></div></div>`;
- ({q:tQ,e:tE,r:tR,s:tS})[tab]();
+ <div class="tabs">${[['o','ওভারভিউ'],['q','প্রশ্নব্যাংক'],['e','পরীক্ষা'],['r','ফলাফল'],['p','পেমেন্ট'+(OR.some(o=>o.status=='pending')?' 🔴'+bn(OR.filter(o=>o.status=='pending').length):'')],['s','সেটিংস']].map(([k,v])=>`<button class="${tab==k?'':'s'}" onclick="tab='${k}';admin()">${v}</button>`).join('')}</div><div id="tb"></div></div>`;
+ ({o:tO,q:tQ,e:tE,r:tR,p:tP,s:tS})[tab]();
 }
 const login=async()=>{try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value);admin()}catch(e){toast('ইমেইল বা পাসওয়ার্ড ভুল')}};
 const logout=async()=>{await signOut(auth);await signInAnonymously(auth);location.hash='';route()};
@@ -334,7 +361,7 @@ function tQ(){
  <div class="card"><b>বাল্ক ইমপোর্ট</b><div class="sm">প্রতি লাইনে একটি। MCQ: <code>M|লেভেল(১-৩)|প্রশ্ন|অপশন১;অপশন২;অপশন৩;অপশন৪|সঠিক নম্বর</code><br>বড় প্রশ্ন: <code>W|লেভেল|প্রশ্ন|আদর্শ উত্তর</code></div>
  <textarea id="bk" rows="5"></textarea><div class="row"><button onclick="imp()">ইমপোর্ট</button><button class="s" onclick="seed()">📚 শিটের সব প্রশ্ন লোড করুন</button></div></div>
  <div class="card">${dups().length?`<button class="d" onclick="cln()" style="margin-bottom:8px">🧹 ${bn(dups().length)}টি ডুপ্লিকেট মুছুন</button><br>`:''}${QB.some(x=>x.leg)?'<button class="d" onclick="mig()" style="margin-bottom:8px">🔒 পুরনো প্রশ্ন সুরক্ষিত করুন</button><br>':''}<b>মোট প্রশ্ন: ${bn(QB.length)}</b> <span class="sm">(MCQ ${bn(QB.filter(x=>x.t=='M').length)}, বড় ${bn(QB.filter(x=>x.t=='W').length)})</span></div>
- <input placeholder="🔍 প্রশ্ন খুঁজুন…" oninput="fq(this.value)">${QB.map((x,i)=>`<div class="card row sp qr"><div style="flex:1;min-width:200px"><span class="bd ${x.l>1?'w'+x.l:''}">${LV[x.l]}</span> <span class="bd">${x.t=='M'?'MCQ':'বড়'}</span><div>${E(x.q)}</div>${x.t=='M'?`<div class="sm ok">✔ ${E(x.o[x.a])}</div>`:''}</div><div class="row"><button class="s" onclick="editQ(${i})">এডিট</button><button class="d" onclick="delQ('${x.id}')">মুছুন</button></div></div>`).join('')}`;
+ <div class="card"><div class="row"><input id="fs" placeholder="🔍 প্রশ্ন খুঁজুন…" oninput="fq()" style="flex:2;min-width:150px;margin:0"><select id="fl" onchange="fq()" style="flex:1;margin:0"><option value="">সব লেভেল</option><option value="1">সহজ</option><option value="2">মাঝারি</option><option value="3">কঠিন</option></select><select id="ft" onchange="fq()" style="flex:1;margin:0"><option value="">সব ধরন</option><option value="M">MCQ</option><option value="W">বড়</option></select></div><div class="row sp" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center;color:var(--t)"><input type="checkbox" onchange="sa(this.checked)" style="width:auto;margin:0"> সব নির্বাচন (যা দেখা যাচ্ছে)</label><button class="d" id="dsb" onclick="dsel()">🗑 নির্বাচিত মুছুন (০)</button></div></div>${QB.map((x,i)=>`<div class="card row sp qr" data-l="${x.l}" data-t="${x.t}"><input type="checkbox" class="qc" value="${x.id}" onchange="scn()" style="width:auto;margin:6px 4px 0 0"><div style="flex:1;min-width:200px"><span class="bd ${x.l>1?'w'+x.l:''}">${LV[x.l]}</span> <span class="bd">${x.t=='M'?'MCQ':'বড়'}</span><div>${E(x.q)}</div>${x.t=='M'?`<div class="sm ok">✔ ${E(x.o[x.a])}</div>`:''}</div><div class="row"><button class="s" onclick="editQ(${i})">এডিট</button><button class="d" onclick="delQ('${x.id}')">মুছুন</button></div></div>`).join('')}`;
 }
 const qtc=()=>{const m=$('#qt').value=='M';$('#mc').style.display=m?'':'none';$('#wc').style.display=m?'none':''};
 async function addQ(){
@@ -343,13 +370,13 @@ async function addQ(){
  if(t=='M'){const o=[...document.querySelectorAll('.qo')].map(i=>i.value.trim());if(o.some(v=>!v))return toast('সব অপশন পূরণ করুন');x.o=o;x.a=+$('#qa').value}else x.ans=$('#qw').value.trim();
  if(QB.some(y=>nk(y.q)==nk(x.q)))return toast('⚠️ এই প্রশ্নটি আগেই আছে');const r=doc(collection(db,'questions')),{a,ans,...p}=x;await setDoc(r,p);await setDoc(doc(db,'keys',r.id),{a,ans});toast('যোগ হয়েছে');admin();
 }
-const delQ=async id=>{if(confirm('প্রশ্নটি মুছবেন?')){await deleteDoc(doc(db,'questions',id));await deleteDoc(doc(db,'keys',id));admin()}};
+const delQ=async id=>{if(confirm('প্রশ্নটি মুছবেন?')){await deleteDoc(doc(db,'questions',id));await deleteDoc(doc(db,'keys',id));await prune([id]);admin()}};
 async function imp(){const all=parse($('#bk').value),a=fresh(all);if(!a.length)return toast(all.length?'সব প্রশ্নই আগে থেকে আছে (ডুপ্লিকেট)':'সঠিক ফরম্যাটে কোনো প্রশ্ন পাওয়া যায়নি');load();await saveQs(a);toast(bn(a.length)+'টি যোগ হয়েছে, '+bn(all.length-a.length)+'টি ডুপ্লিকেট বাদ');admin()}
 async function seed(){const a=fresh(parse(SEED));if(!a.length)return toast('সব প্রশ্ন আগেই লোড করা আছে');if(confirm(bn(a.length)+'টি নতুন প্রশ্ন যোগ করবেন? (আগের প্রশ্ন বাদ যাবে, ডুপ্লিকেট হবে না)')){load();await saveQs(a);admin()}}
 const nk=t=>String(t).toLowerCase().replace(/[\s\u200c\u200d।?.,:;!'"()\-–]/g,'');
 const fresh=arr=>{const h=new Set(QB.map(x=>nk(x.q)));return arr.filter(x=>{const k=nk(x.q);if(h.has(k))return false;h.add(k);return true})};
 const dups=()=>{const h=new Set();return QB.filter(x=>{const k=nk(x.q);if(h.has(k))return true;h.add(k);return false})};
-async function cln(){const d=dups();if(!d.length||!confirm(bn(d.length)+'টি ডুপ্লিকেট প্রশ্ন মুছবেন? (প্রতিটির প্রথমটি থাকবে)'))return;load();for(const x of d){await deleteDoc(doc(db,'questions',x.id));await deleteDoc(doc(db,'keys',x.id))}toast('পরিষ্কার হয়েছে');admin()}
+async function cln(){const d=dups();if(!d.length||!confirm(bn(d.length)+'টি ডুপ্লিকেট প্রশ্ন মুছবেন? (প্রতিটির প্রথমটি থাকবে)'))return;load();for(const x of d){await deleteDoc(doc(db,'questions',x.id));await deleteDoc(doc(db,'keys',x.id))}await prune(d.map(x=>x.id));toast('পরিষ্কার হয়েছে');admin()}
 function tE(){
  $('#tb').innerHTML=`<div class="card"><b>নতুন পরীক্ষা তৈরি</b><label>পরীক্ষার নাম</label><input id="et" placeholder="যেমন: মক টেস্ট – ০১"><label>সময় (মিনিট)</label><input id="em2" type="number" value="25">
  <div class="row sp"><span id="cnt" class="bd">নির্বাচিত: ০</span><button class="s" onclick="auto20()">অটো ২০টি (সহজ→কঠিন)</button></div>
@@ -367,40 +394,64 @@ async function mkE(){
  const xr=await addDoc(collection(db,'exams'),{title,mins,qids,active:true,ts:Date.now()});await ek(xr.id,qids);toast('পরীক্ষা চালু হয়েছে');admin();
 }
 const tg=async(id,v)=>{await updateDoc(doc(db,'exams',id),{active:v});admin()};
-const delE=async id=>{if(confirm('পরীক্ষা মুছবেন? (ফলাফল থাকবে)')){await deleteDoc(doc(db,'exams',id));admin()}};
+const delE=async id=>{if(confirm('পরীক্ষা মুছবেন? (ফলাফল থাকবে)')){await deleteDoc(doc(db,'exams',id));await deleteDoc(doc(db,'examkeys',id)).catch(()=>{});await deleteDoc(doc(db,'sheets',id)).catch(()=>{});admin()}};
+const ld=async id=>(await getDocs(query(collection(db,'attempts'),where('examId','==',id)))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.ver?b.score:0)+(b.wt||0))-((a.ver?a.score:0)+(a.wt||0)));
 async function tR(){
  const id=window.RX||EX[0]?.id;
  $('#tb').innerHTML=`<div class="card"><label>পরীক্ষা নির্বাচন</label><select onchange="RX=this.value;admin()">${EX.map(e=>`<option value="${e.id}" ${e.id==id?'selected':''}>${E(e.title)}</option>`).join('')}</select><div id="rs">লোড হচ্ছে…</div></div>`;
  if(!id)return $('#rs').textContent='কোনো পরীক্ষা নেই';
- const at=(await getDocs(query(collection(db,'attempts'),where('examId','==',id)))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.score||0)-(a.score||0));
- window.AT=at;const dn=at.filter(a=>a.status=='done'),av=dn.length?Math.round(dn.reduce((s,a)=>s+(a.mcq?a.score/a.mcq:0),0)/dn.length*100):0;
- $('#rs').innerHTML=`<div class="row" style="margin:8px 0"><span class="bd">অংশগ্রহণ: ${bn(at.length)}</span><span class="bd">জমা: ${bn(dn.length)}</span><span class="bd">গড়: ${bn(av)}%</span><button class="s" onclick="csv()">⬇ CSV</button><button onclick="pubE('${id}')">✅ যাচাই ও পুনঃগ্রেড</button></div>
- <div class="sc"><table><tr><th>#</th><th>নাম</th><th>ফোন</th><th>ব্যাচ</th><th>স্কোর</th><th>সময়</th><th>সতর্কতা</th><th></th></tr>${at.map((a,i)=>`<tr><td>${bn(i+1)}</td><td>${E(a.name)}</td><td>${E(a.phone)}</td><td>${E(a.batch)}</td><td>${a.rev?`<b>${bn(a.score)}/${bn(a.mcq)}</b>${a.wt!=null?' +'+bn(a.wt):''}`:a.status=='done'?'গ্রেডিং বাকি':'চলছে'}</td><td>${a.endMs?bn(Math.max(1,Math.round((a.endMs-a.startMs)/60000)))+' মি.':'-'}</td><td class="${a.viol?'bad':''}">${bn(a.viol||0)}</td><td style="white-space:nowrap"><button class="s" onclick="dtl(${i})">দেখুন</button> <button class="d" onclick="delA('${a.id}')">রিসেট</button></td></tr>`).join('')}</table></div>`;
+ let at=await ld(id);
+ if(at.some(a=>a.status=='done'&&!a.ver)){try{await pubE(id,true);at=await ld(id)}catch(e){}}
+ window.AT=at;const dn=at.filter(a=>a.ver),av=dn.length?Math.round(dn.reduce((s,a)=>s+(a.mcq?a.score/a.mcq:0),0)/dn.length*100):0,mx=dn.length?Math.max(...dn.map(a=>a.score)):0;
+ const m={};dn.forEach(a=>(a.rev||[]).forEach(x=>{if(x.t=='M'){const r=m[x.q]||(m[x.q]={w:0,n:0});r.n++;if(!x.ok)r.w++}}));
+ const hq=Object.entries(m).filter(([,r])=>r.w).sort((a,b)=>b[1].w/b[1].n-a[1].w/a[1].n||b[1].w-a[1].w).slice(0,5);
+ $('#rs').innerHTML=`<div class="row" style="margin:8px 0"><span class="bd">অংশগ্রহণ: ${bn(at.length)}</span><span class="bd">যাচাইকৃত: ${bn(dn.length)}</span><span class="bd">গড়: ${bn(av)}%</span><span class="bd">সর্বোচ্চ: ${bn(mx)}</span></div>
+ <div class="row" style="margin-bottom:10px"><button class="s" onclick="csv()">⬇ CSV</button><button class="s" onclick="pubE('${id}')">✅ সব পুনঃযাচাই</button><button class="d" onclick="dsa()">🗑 নির্বাচিত মুছুন</button></div>
+ ${hq.length?`<div class="card" style="background:#fffaf0"><b>🔥 সবচেয়ে বেশি ভুল হওয়া প্রশ্ন</b>${hq.map(([q,r])=>`<div class="sm" style="margin-top:6px">${E(q)} — <b class="bad">${bn(Math.round(r.w/r.n*100))}% ভুল</b> (${bn(r.w)}/${bn(r.n)})</div>`).join('')}</div>`:''}
+ <div class="sc"><table><tr><th><input type="checkbox" onchange="sa2(this.checked)" style="width:auto;margin:0"></th><th>#</th><th>নাম</th><th>ফোন</th><th>ব্যাচ</th><th>স্কোর</th><th>সময়</th><th>সতর্কতা</th><th></th></tr>${at.map((a,i)=>`<tr><td><input type="checkbox" class="ac" value="${a.id}" style="width:auto;margin:0"></td><td>${bn(i+1)}</td><td>${E(a.name)}</td><td>${E(a.phone)}</td><td>${E(a.batch)}</td><td>${a.ver?`<b>${bn(a.score)}/${bn(a.mcq)}</b>${a.wt!=null?' +'+bn(a.wt):''}${a.late?' ⏱':''}`:a.status=='done'?'যাচাই বাকি':'চলছে'}</td><td>${a.endMs?bn(Math.max(1,Math.round((a.endMs-a.startMs)/60000)))+' মি.':'-'}</td><td class="${a.viol?'bad':''}">${bn(a.viol||0)}</td><td style="white-space:nowrap"><button class="s" onclick="dtl(${i})">দেখুন</button> <button class="d" onclick="delA('${a.id}')">রিসেট</button></td></tr>`).join('')}</table></div><div class="sm" style="margin-top:8px">⏱ = সময়ের পরে জমা। স্কোর শুধু অ্যাডমিন-যাচাইকৃত হলেই গণ্য হয়, স্টুডেন্ট নিজে বদলালে সেটা গণ্য হয় না।</div>`;
 }
+const sa2=v=>document.querySelectorAll('.ac').forEach(c=>c.checked=v);
+async function dsa(){const ids=[...document.querySelectorAll('.ac:checked')].map(c=>c.value);if(!ids.length)return toast('কেউ নির্বাচিত নেই');if(!confirm(bn(ids.length)+' জনের ফলাফল মুছবেন? (তারা আবার পরীক্ষা দিতে পারবে)'))return;load();for(let i=0;i<ids.length;i+=400){const b=writeBatch(db);ids.slice(i,i+400).forEach(x=>b.delete(doc(db,'attempts',x)));await b.commit()}toast('মুছে ফেলা হয়েছে');admin()}
 const dtl=i=>{const a=AT[i];modal(`<h3 style="margin-top:0">${E(a.name)} · ${E(a.phone)}</h3><div class="sm">${E(a.batch)} · জমা: ${dt(a.endMs)} · সতর্কতা: ${bn(a.viol||0)}${a.auto?' · স্বয়ংক্রিয় জমা':''}</div>${a.rev?revHtml(a.rev)+wmUI(a,i):'<p>গ্রেডিং বাকি বা পরীক্ষা চলছে।</p>'}`)};
 const delA=async id=>{if(confirm('ফলাফল মুছে শিক্ষার্থীকে আবার পরীক্ষার সুযোগ দেবেন?')){await deleteDoc(doc(db,'attempts',id));admin()}};
 
-const fq=v=>document.querySelectorAll('.qr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v.trim().toLowerCase())?'':'none');
+const fq=()=>{const v=$('#fs').value.trim().toLowerCase(),l=$('#fl').value,t=$('#ft').value;document.querySelectorAll('.qr').forEach(r=>{r.style.display=(!v||r.textContent.toLowerCase().includes(v))&&(!l||r.dataset.l==l)&&(!t||r.dataset.t==t)?'':'none'});scn()};
+const sa=v=>{document.querySelectorAll('.qr').forEach(r=>{if(r.style.display!='none')r.querySelector('.qc').checked=v});scn()};
+const scn=()=>{const b=$('#dsb');if(b)b.textContent='🗑 নির্বাচিত মুছুন ('+bn(document.querySelectorAll('.qc:checked').length)+')'};
+async function prune(ids){const st=new Set(ids);for(const e of EX){const q=e.qids.filter(i=>!st.has(i));if(q.length!=e.qids.length){await updateDoc(doc(db,'exams',e.id),{qids:q});await ek(e.id,q)}}}
+async function dsel(){const ids=[...document.querySelectorAll('.qc:checked')].map(c=>c.value);if(!ids.length)return toast('কোনো প্রশ্ন নির্বাচিত নেই');if(!confirm(bn(ids.length)+'টি প্রশ্ন মুছবেন? এটি ফেরানো যাবে না।'))return;load();for(let i=0;i<ids.length;i+=200){const b=writeBatch(db);ids.slice(i,i+200).forEach(x=>{b.delete(doc(db,'questions',x));b.delete(doc(db,'keys',x))});await b.commit()}await prune(ids);toast('মুছে ফেলা হয়েছে');admin()}
 const editQ=i=>{const x=QB[i];modal(`<b>প্রশ্ন এডিট</b><label>প্রশ্ন</label><textarea id="eq" rows="2">${E(x.q)}</textarea><label>লেভেল</label><select id="el">${[1,2,3].map(l=>`<option value="${l}" ${x.l==l?'selected':''}>${LV[l]}</option>`).join('')}</select>${x.t=='M'?x.o.map((o,j)=>`<label>অপশন ${bn(j+1)}</label><input class="eo" value="${E(o)}">`).join('')+`<label>সঠিক অপশন</label><select id="ea">${x.o.map((_,j)=>`<option value="${j}" ${x.a==j?'selected':''}>${bn(j+1)}</option>`).join('')}</select>`:`<label>আদর্শ উত্তর</label><textarea id="ew" rows="3">${E(x.ans)}</textarea>`}<button onclick="saveQ(${i})" style="margin-right:8px">সেভ</button>`)};
 const saveQ=async i=>{const x=QB[i],q=$('#eq').value.trim();if(!q)return toast('প্রশ্ন লিখুন');if(QB.some((y,j)=>j!=i&&nk(y.q)==nk(q)))return toast('⚠️ এই প্রশ্ন আগেই আছে');const u={q,l:+$('#el').value};if(x.t=='M'){u.o=[...document.querySelectorAll('.eo')].map(v=>v.value.trim());if(u.o.some(v=>!v))return toast('সব অপশন পূরণ করুন');u.a=+$('#ea').value}else u.ans=$('#ew').value.trim();const{a,ans,...pq}=u;await updateDoc(doc(db,'questions',x.id),pq);await setDoc(doc(db,'keys',x.id),{a:a??-1,ans:ans??''});Object.assign(x,u);for(const e of EX)if(e.qids.includes(x.id))await ek(e.id,e.qids);md0();toast('আপডেট হয়েছে');admin()};
-const csv=()=>{const r=[['নাম','ফোন','ব্যাচ','স্কোর','মোট MCQ','%','সতর্কতা','সময়(মিনিট)']];AT.forEach(a=>r.push([a.name,a.phone,a.batch,a.score,a.mcq,a.mcq?Math.round(a.score/a.mcq*100):0,a.viol||0,a.endMs?Math.round((a.endMs-a.startMs)/60000):'']));const b=new Blob(['\ufeff'+r.map(x=>x.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='result.csv';l.click()};
-const ek=(id,qids)=>setDoc(doc(db,'examkeys',id),{k:Object.fromEntries(qids.map(i=>QB.find(x=>x.id==i)).filter(Boolean).map(x=>[x.id,{a:x.a??-1,ans:x.ans||''}]))});
-async function pubE(id){const ex=EX.find(e=>e.id==id),qs=ex.qids.map(i=>QB.find(x=>x.id==i)).filter(Boolean);if(!confirm('সব জমা হওয়া উত্তর আবার যাচাই (গ্রেড) করবেন?'))return;await ek(id,ex.qids);
- const ds=(await getDocs(query(collection(db,'attempts'),where('examId','==',id)))).docs.filter(d=>{const a=d.data();return (a.status=='done'||Date.now()>a.startMs+ex.mins*60000+60000)});let n=0;
- for(const d of ds){const A=d.data().ans||{};let ok=0,m=0;const rev=qs.map(q=>{const u=A[q.id];if(q.t=='M'){m++;const c=u===q.a;if(c)ok++;return{q:q.q,t:'M',u:u==null?'':q.o[u],c:q.o[q.a],ok:c}}return{q:q.q,t:'W',u:u||'',c:q.ans||''}});await updateDoc(d.ref,{status:'done',score:ok,mcq:m,total:qs.length,rev});n++}
- toast(bn(n)+' জনের ফলাফল প্রকাশ হয়েছে');admin()}
+const csv=()=>{const r=[['নাম','ফোন','ব্যাচ','স্কোর','মোট MCQ','%','সতর্কতা','সময়(মিনিট)']];AT.forEach(a=>r.push([a.name,a.phone,a.batch,a.ver?a.score:'',a.ver?a.mcq:'',a.ver&&a.mcq?Math.round(a.score/a.mcq*100):'',a.viol||0,a.endMs?Math.round((a.endMs-a.startMs)/60000):'']));const b=new Blob(['\ufeff'+r.map(x=>x.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='result.csv';l.click()};
+const ek=(id,qids)=>{const qs=qids.map(i=>QB.find(x=>x.id==i)).filter(Boolean);return Promise.all([setDoc(doc(db,'examkeys',id),{k:Object.fromEntries(qs.map(x=>[x.id,{a:x.a??-1,ans:x.ans||''}]))}),setDoc(doc(db,'sheets',id),{items:qs.slice().sort((a,b)=>a.l-b.l).map(x=>({t:x.t,q:x.q,o:x.o||[],a:x.a??-1,ans:x.ans||''}))})])};
+async function pubE(id,silent){const ex=EX.find(e=>e.id==id);if(!ex)return;const qs=ex.qids.map(i=>QB.find(x=>x.id==i)).filter(Boolean);if(!silent&&!confirm('সব জমা হওয়া উত্তর অ্যাডমিন হিসেবে আবার যাচাই (গ্রেড) করবেন?'))return;await ek(id,ex.qids);
+ const ds=(await getDocs(query(collection(db,'attempts'),where('examId','==',id)))).docs.filter(d=>{const a=d.data();return(!silent||!a.ver)&&(a.status=='done'||Date.now()>a.startMs+ex.mins*60000+60000)});let n=0;
+ for(const d of ds){const a=d.data(),A=a.ans||{};let ok=0,m=0;const rev=qs.map(q=>{const u=A[q.id];if(q.t=='M'){m++;const c=u===q.a;if(c)ok++;return{q:q.q,t:'M',u:u==null?'':q.o[u],c:q.o[q.a]??'',ok:c}}return{q:q.q,t:'W',u:u||'',c:q.ans||''}});await updateDoc(d.ref,{status:'done',score:ok,mcq:m,total:qs.length,rev,ver:true,late:(a.endMs||Date.now())>a.startMs+ex.mins*60000+90000});n++}
+ if(!silent){toast(bn(n)+' জনের ফলাফল যাচাই হয়েছে');admin()}}
 const editE=i=>{const e=EX[i];modal(`<b>পরীক্ষা এডিট</b><label>নাম</label><input id="xt" value="${E(e.title)}"><label>সময় (মিনিট)</label><input id="xm" type="number" value="${e.mins}"><div style="max-height:300px;overflow:auto">${QB.map(x=>`<label style="display:flex;gap:8px;color:var(--t);font-weight:400;padding:5px 0"><input type="checkbox" class="xk" value="${x.id}" ${e.qids.includes(x.id)?'checked':''} style="width:auto;margin:4px 0"><span>${E(x.q)}</span></label>`).join('')}</div><button onclick="saveE(${i})" style="margin-right:8px">সেভ</button>`)};
 const saveE=async i=>{const qids=[...document.querySelectorAll('.xk:checked')].map(c=>c.value),title=$('#xt').value.trim(),mins=+$('#xm').value;if(!title||!(mins>0)||!qids.length)return toast('নাম, সময় ও প্রশ্ন দিন');await updateDoc(doc(db,'exams',EX[i].id),{title,mins,qids});await ek(EX[i].id,qids);md0();toast('আপডেট হয়েছে');admin()};
 const wmUI=(a,i)=>{const w=a.rev.filter(x=>x.t=='W');return w.length?`<div class="card"><b>✍️ বড় প্রশ্নে নম্বর দিন (প্রতিটি ১০-এর মধ্যে)</b>${w.map((x,k)=>`<div class="sm" style="margin-top:6px">${E(x.q)}</div><input type="number" min="0" max="10" class="wmi" value="${(a.wm||[])[k]??''}">`).join('')}<button onclick="saveW(${i})">নম্বর সেভ</button></div>`:''};
 const saveW=async i=>{const a=AT[i],wm=[...document.querySelectorAll('.wmi')].map(v=>Math.min(10,Math.max(0,+v.value||0))),wt=wm.reduce((s,x)=>s+x,0);await updateDoc(doc(db,'attempts',a.id),{wm,wt});a.wm=wm;a.wt=wt;toast('নম্বর সেভ হয়েছে')};
 async function mig(){const L=QB.filter(x=>x.leg);if(!L.length||!confirm(bn(L.length)+'টি পুরনো প্রশ্ন সুরক্ষিত করবেন?'))return;for(let i=0;i<L.length;i+=200){const b=writeBatch(db);L.slice(i,i+200).forEach(x=>{b.set(doc(db,'keys',x.id),{a:x.a,ans:x.ans||''});b.update(doc(db,'questions',x.id),{a:deleteField(),ans:deleteField()})});await b.commit()}toast('সম্পন্ন');admin()}
-function tS(){$('#tb').innerHTML=`<div class="card"><b>সাইট সেটিংস</b><label>প্রতিষ্ঠানের নাম</label><input id="sn" value="${E(SITE.name||'')}" placeholder="সবুজ কম্পিউটার ট্রেনিং সেন্টার"><label>লোগো (ছবি আপলোড করুন)</label><input id="sl" type="file" accept="image/*" onchange="lg(this)"><div id="lp2">${SITE.logo?`<img src="${SITE.logo}" style="height:64px;border-radius:10px">`:''}</div><div class="row" style="margin-top:10px"><button onclick="ss()">সেভ</button><button class="d" onclick="rl()">লোগো সরান</button></div></div>`}
+function tO(){const c=l=>QB.filter(x=>x.l==l).length;$('#tb').innerHTML=`<div class="card hero"><div class="hl">অ্যাডমিন ড্যাশবোর্ড</div><h2>${E(SITE.name||'সবুজ কম্পিউটার ট্রেনিং সেন্টার')}</h2><div class="chips"><b>প্রশ্ন ${bn(QB.length)}</b><b>পরীক্ষা ${bn(EX.length)}</b><b>চালু ${bn(EX.filter(e=>e.active).length)}</b></div></div>
+<div class="card"><b>প্রশ্নব্যাংক</b><div class="row" style="margin-top:8px"><span class="bd">সহজ ${bn(c(1))}</span><span class="bd w2">মাঝারি ${bn(c(2))}</span><span class="bd w3">কঠিন ${bn(c(3))}</span><span class="bd">MCQ ${bn(QB.filter(x=>x.t=='M').length)}</span><span class="bd">বড় ${bn(QB.filter(x=>x.t=='W').length)}</span></div>${QB.length?'':'<div class="sm" style="margin-top:8px">প্রশ্নব্যাংক খালি। "প্রশ্নব্যাংক" ট্যাবে গিয়ে শিটের সব প্রশ্ন লোড করুন।</div>'}</div>
+<div class="card"><b>স্টুডেন্টদের লিংক</b><div class="sm" style="margin:6px 0 10px">${E(location.origin+location.pathname)}</div><div class="row"><button onclick="tab='e';admin()">নতুন পরীক্ষা</button><button class="s" onclick="tab='r';admin()">ফলাফল</button></div></div>`}
+function tP(){const f=window.PF||'pending',L=OR.filter(o=>f=='all'||o.status==f),rv=OR.filter(o=>o.status=='approved').reduce((t,o)=>t+(+o.amount||0),0),ST={pending:'অপেক্ষমাণ',approved:'অনুমোদিত',rejected:'বাতিল'};
+ $('#tb').innerHTML=`<div class="card"><div class="row"><span class="bd w2">অপেক্ষমাণ ${bn(OR.filter(o=>o.status=='pending').length)}</span><span class="bd">অনুমোদিত ${bn(OR.filter(o=>o.status=='approved').length)}</span><span class="bd">মোট আয় ৳${bn(rv)}</span></div><select onchange="PF=this.value;tP()" style="margin-top:10px">${[['pending','অপেক্ষমাণ'],['approved','অনুমোদিত'],['rejected','বাতিল'],['all','সব']].map(([v,t])=>`<option value="${v}" ${v==f?'selected':''}>${t}</option>`).join('')}</select><div class="sm">বিকাশ অ্যাপে TrxID ও পরিমাণ মিলিয়ে তারপর অনুমোদন দিন।</div></div>
+ ${L.map(o=>`<div class="card"><div class="row sp"><b>${E(o.name)} · ${E(o.phone)}</b><span class="bd ${o.status=='pending'?'w2':o.status=='rejected'?'w3':''}">${ST[o.status]}</span></div><div class="sm">${E(o.examTitle)} · ${dt(o.ts)}</div><div style="margin:8px 0">TrxID: <b>${E(o.trx)}</b> · বিকাশ: ${E(o.sender)} · ৳${bn(o.amount)}</div><div class="row">${o.status!='approved'?`<button onclick="ordSt('${o.id}','approved')">✅ অনুমোদন</button>`:''}${o.status!='rejected'?`<button class="d" onclick="ordSt('${o.id}','rejected')">❌ ${o.status=='approved'?'অ্যাক্সেস বাতিল':'বাতিল'}</button>`:''}</div></div>`).join('')||'<div class="card sm">কোনো অনুরোধ নেই।</div>'}`}
+async function ordSt(id,st){try{await updateDoc(doc(db,'orders',id),{status:st,ats:Date.now()});OR.find(x=>x.id==id).status=st;toast('আপডেট হয়েছে');tP()}catch(e){toast('ব্যর্থ: '+e.code)}}
+function tS(){const v=k=>E(SITE[k]??''),ck=(k,d)=>(SITE[k]??d)!==false?'checked':'';
+ $('#tb').innerHTML=`<div class="card"><b>🏫 প্রতিষ্ঠান</b><label>নাম</label><input id="sn" value="${v('name')}" placeholder="সবুজ কম্পিউটার ট্রেনিং সেন্টার"><label>লোগো (ছবি আপলোড)</label><input id="sl" type="file" accept="image/*" onchange="lg(this)"><div id="lp2">${SITE.logo?`<img src="${SITE.logo}" style="height:64px;border-radius:10px">`:''}</div><button class="d" onclick="rl()" style="margin:8px 0">লোগো সরান</button><label>থিম রং</label><input id="sc2" type="color" value="${SITE.color||'#059669'}" style="height:48px;padding:4px"></div>
+ <div class="card"><b>🏠 হোম পেজ</b><label>হিরো শিরোনাম</label><input id="sh" value="${v('hero')}"><label>হিরো বর্ণনা</label><textarea id="ss2" rows="2">${v('sub')}</textarea><label>নোটিশ (ফাঁকা রাখলে দেখাবে না)</label><input id="sno" value="${v('notice')}"><label>ফুটার লেখা</label><input id="sf" value="${v('foot')}"></div>
+ <div class="card"><b>📝 পরীক্ষার নিয়ম</b><label>নিয়মের লেখা (ফাঁকা রাখলে ডিফল্ট)</label><textarea id="sr" rows="3">${v('rules')}</textarea><label>সতর্কতার সীমা (এতবার অন্য পেজে গেলে অটো জমা)</label><input id="sv" type="number" min="1" value="${SITE.maxViol||3}"><label class="ckl"><input type="checkbox" id="si" ${ck('instant',true)}> জমা দেওয়ার সাথে সাথে ফলাফল দেখাবে</label><label class="ckl"><input type="checkbox" id="sa3" ${ck('showAns',true)}> ফ্রি ফলাফলে ভুল প্রশ্নের সঠিক উত্তর দেখাবে</label><div class="sm">"সাথে সাথে ফলাফল" বন্ধ করলে স্টুডেন্ট অ্যাডমিন যাচাইয়ের পরে ফলাফল পাবে (ফলাফল ট্যাব খুললেই যাচাই হয়) এবং উত্তরপত্র সবচেয়ে নিরাপদ থাকে।</div></div>
+ <div class="card"><b>📘 উত্তরপত্র বিক্রি (বিকাশ)</b><label class="ckl"><input type="checkbox" id="so" ${ck('sheetOn',true)}> উত্তরপত্র কেনার অপশন চালু</label><label>মূল্য (টাকা)</label><input id="sp" type="number" min="1" value="${SITE.price??20}"><label>বিকাশ নম্বর (Send Money)</label><input id="sb" inputmode="numeric" value="${SITE.bkash||'01724084350'}"><label>অতিরিক্ত নির্দেশনা</label><input id="spn" value="${v('payNote')}" placeholder="যেমন: Reference-এ নিজের নাম লিখুন"></div>
+ <button onclick="ss()">💾 সব সেটিংস সেভ করুন</button>`}
 function lg(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,192,192);SITE.logo=c.toDataURL('image/png');$('#lp2').innerHTML=`<img src="${SITE.logo}" style="height:64px;border-radius:10px">`};im.src=r.result};r.readAsDataURL(f)}
-async function ss(){SITE.name=($('#sn')?.value||'').trim();try{await setDoc(doc(db,'settings','site'),{name:SITE.name,logo:SITE.logo||''});brand();toast('সেভ হয়েছে')}catch(e){toast('সেভ ব্যর্থ: Rules-এ settings যোগ করুন')}}
+async function ss(){const g=i=>($('#'+i)?.value||'').trim(),c=i=>$('#'+i)?.checked!==false;Object.assign(SITE,{name:g('sn'),hero:g('sh'),sub:g('ss2'),notice:g('sno'),foot:g('sf'),color:g('sc2')||'#059669',rules:g('sr'),maxViol:Math.max(1,+g('sv')||3),instant:c('si'),showAns:c('sa3'),sheetOn:c('so'),price:+g('sp')>0?+g('sp'):20,bkash:g('sb')||'01724084350',payNote:g('spn')});try{await setDoc(doc(db,'settings','site'),{...SITE});localStorage.setItem('site',JSON.stringify(SITE));brand();toast('সেভ হয়েছে')}catch(e){toast('সেভ ব্যর্থ: Rules চেক করুন')}}
 const rl=()=>{SITE.logo='';ss().then(tS)};
 /* ---------- রাউটিং ---------- */
-function route(){md0();location.hash=='#admin'?admin():home()}
-Object.assign(window,{cln,lg,ss,rl,hl,pubE,editE,saveE,saveW,mig,fq,editQ,saveQ,csv,md0,enroll,start,pick,wr,nav,go,fin,home,showRes,login,logout,admin,qtc,addQ,delQ,imp,seed,cc,auto20,mkE,tg,delE,dtl,delA,route});
+function route(){document.body.classList.remove('pr');md0();location.hash=='#admin'?admin():home()}
+Object.assign(window,{buy,ord,sheet,tP,ordSt,lo,sa,scn,dsel,sa2,dsa,cln,lg,ss,rl,hl,pubE,editE,saveE,saveW,mig,fq,editQ,saveQ,csv,md0,enroll,start,pick,wr,nav,go,fin,home,showRes,login,logout,admin,qtc,addQ,delQ,imp,seed,cc,auto20,mkE,tg,delE,dtl,delA,route});
 Object.defineProperty(window,'tab',{get:()=>tab,set:v=>tab=v});
 addEventListener('hashchange',()=>{if(!S||S.done)route()});
 try{SITE=JSON.parse(localStorage.getItem('site')||'{}')}catch(e){}brand();
