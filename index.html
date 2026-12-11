@@ -2,9 +2,9 @@
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>সবুজ কম্পিউটার ট্রেনিং সেন্টার – মক টেস্ট</title>
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--p2:#059669;--p1:color-mix(in srgb,var(--p2) 55%,#000);--p3:color-mix(in srgb,var(--p2) 62%,#fff);--g:#10b981;--g2:var(--p2);--gd:#064e3b;--bg:#f3f8f5;--c:#fff;--t:#0f1f17;--m:#64748b;--r:#ef4444;--b:#e2ebe6;--sh:0 12px 32px -14px rgba(6,78,59,.28)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -17,7 +17,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .card{background:var(--c);border:1px solid var(--b);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
 h2,h3,h4{margin:0 0 8px}h3{font-size:18px}
-.hero{background:linear-gradient(135deg,var(--p1) 0,var(--p2) 62%,var(--p3) 100%);color:#fff;border:0;position:relative;overflow:hidden;padding:24px 20px}
+.hero{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,var(--p1) 0,var(--p2) 62%,var(--p3) 100%);color:#fff;border:0;position:relative;overflow:hidden;padding:24px 20px}
 .hero:after{content:'';position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
 .hero h2{font-size:24px;line-height:1.35}.hero p{margin:0 0 14px;opacity:.92;line-height:1.7}
 .hl{display:inline-block;font-size:12px;font-weight:600;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:99px;margin-bottom:10px}
@@ -53,6 +53,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 8px;
 @keyframes sh{to{background-position:-200% 0}}
 label.ckl{display:flex;gap:10px;align-items:center;color:var(--t);font-weight:500;padding:6px 0}label.ckl input{width:auto;margin:0}
 .si{padding:12px 0;border-bottom:1px dashed var(--b);line-height:1.7}.si .cr{color:#047857;font-weight:700}
+
+.hero>div:first-child{flex:1;position:relative;z-index:1}.hi{flex:none;position:relative;z-index:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.25))}
+.sh{font-size:12.5px;letter-spacing:.5px;color:var(--m);font-weight:700;margin:22px 4px 10px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.st div{background:#fff;border:1px solid var(--b);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:var(--sh)}.st b{display:block;font-size:24px;color:var(--p1);line-height:1.25}.st span{font-size:12px;color:var(--m)}
+.meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.meta span{font-size:12px;background:#eef6f1;color:var(--p1);padding:2px 10px;border-radius:99px;font-weight:600}
+.ei svg{width:24px;height:24px;stroke:var(--p1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pill{font-weight:700;padding:4px 12px;border-radius:99px;font-size:13px;white-space:nowrap}.pill.g{background:#dcfce7;color:#166534}.pill.y{background:#fef3c7;color:#92400e}.pill.r{background:#fee2e2;color:#991b1b}.pill.n{background:#eef2f6;color:#475569}
 @media print{body:not(.pr){display:none}body.pr{background:#fff}body.pr .top,body.pr .noprint,body.pr #tt{display:none}body.pr .card{box-shadow:none;border:0}.si{break-inside:avoid}}
 </style></head><body>
 <div class="top"><b id="br">🌿 সবুজ কম্পিউটার ট্রেনিং সেন্টার</b><span id="tr"></span></div>
@@ -60,9 +67,9 @@ label.ckl{display:flex;gap:10px;align-items:center;color:var(--t);font-weight:50
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,writeBatch,deleteField} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,writeBatch,deleteField} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app0=initializeApp({apiKey:"AIzaSyDffjTSQdV-HVJQS0Od2BHxenwCldSihJE",authDomain:"student-mock-test.firebaseapp.com",projectId:"student-mock-test",storageBucket:"student-mock-test.firebasestorage.app",messagingSenderId:"892025859933",appId:"1:892025859933:web:7e6ade70e112579f16c2b4"});
-const auth=getAuth(app0),db=getFirestore(app0);
+const auth=getAuth(app0);let db;try{db=initializeFirestore(app0,{experimentalAutoDetectLongPolling:true,localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=initializeFirestore(app0,{experimentalAutoDetectLongPolling:true})}
 const $=s=>document.querySelector(s),app=$('#app');
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),LV=['','সহজ','মাঝারি','কঠিন'];
@@ -210,21 +217,30 @@ const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
 /* ---------- স্টুডেন্ট ---------- */
-async function home(){document.body.classList.remove('pr');
- load();
- try{
-  const [e1,h1]=await Promise.all([getDocs(query(collection(db,'exams'),where('active','==',true))),getDocs(query(collection(db,'attempts'),where('uid','==',auth.currentUser.uid))),lo()]);const ex=e1.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
-  const hs=h1.docs.map(d=>d.data()).filter(a=>a.status=='done').sort((a,b)=>b.endMs-a.endMs);
-  window.HS=hs;const anon=auth.currentUser.isAnonymous;
-  const avg=hs.length?Math.round(hs.reduce((s,a)=>s+(a.mcq?a.score/a.mcq:0),0)/hs.length*100):0;
-  app.innerHTML=`<div class="w"><div class="card hero"><div class="hl">মক টেস্ট পোর্টাল</div><h2>${E(SITE.hero||'নিজের প্রস্তুতি যাচাই করুন 🎯')}</h2><p>${E(SITE.sub||'এনরোল করুন → সময় ধরে পরীক্ষা দিন → সাথে সাথে ফলাফল ও ভুল উত্তরের বিশ্লেষণ দেখুন।')}</p><div class="chips"><b>⚡ তাৎক্ষণিক ফলাফল</b><b>📊 প্রোগ্রেস ট্র্যাকার</b><b>📱 মোবাইল-ফ্রেন্ডলি</b></div></div>
-  ${SITE.notice?`<div class="card" style="background:#fff8e6;border-color:#fde7a8">📢 ${E(SITE.notice)}</div>`:''}<h3>চলমান পরীক্ষা</h3>${ex.map(e=>`<div class="card ex"><div class="ei">📝</div><div style="flex:1"><b>${E(e.title)}</b><div class="sm">${bn(e.qids.length)}টি প্রশ্ন · ${bn(e.mins)} মিনিট</div></div><button onclick="enroll('${e.id}')">এনরোল</button></div>`).join('')||'<div class="card sm">এখন কোনো পরীক্ষা চালু নেই।</div>'}
-  <h3>আমার প্রোগ্রেস</h3>
-  ${hs.length?`<div class="card"><div class="row sp"><span>মোট পরীক্ষা: <b>${bn(hs.length)}</b></span><span>গড় ফলাফল: <b>${bn(avg)}%</b></span></div><div class="bar" style="margin-top:8px"><i style="width:${avg}%"></i></div></div>`+hs.map((a,i)=>`<div class="card row sp"><div><b>${E(a.examTitle)}</b><div class="sm">${dt(a.endMs)}</div></div><div class="row"><b class="ok">${a.rev?bn(a.score)+'/'+bn(a.mcq):'অপেক্ষমাণ'}</b><button class="s" onclick="showRes(HS[${i}])">বিস্তারিত</button></div></div>`).join(''):(anon?`<div class="card"><b>🔑 প্রোগ্রেস দেখুন (যেকোনো ডিভাইসে)</b><label>মোবাইল নম্বর</label><input id="lp" inputmode="numeric" maxlength="11"><label>পিন</label><input id="ln" type="password" inputmode="numeric" maxlength="6"><button onclick="hl()">লগইন</button></div>`:'<div class="card sm">এখনো কোনো পরীক্ষা দেওয়া হয়নি।</div>')}
-  ${anon?'':'<div style="text-align:center"><button class="s" onclick="logout()">লগআউট</button></div>'}<p class="sm" style="text-align:center">${E(SITE.foot||'© সবুজ কম্পিউটার ট্রেনিং সেন্টার, তমালতলা বাজার, বাগাতিপাড়া, নাটোর')}</p></div>`;
- }catch(e){app.innerHTML='<div class="w"><div class="card bad">লোড করা যায়নি: '+E(e.message)+'</div></div>'}
+const T=(p,ms=15000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'timeout',message:'timeout'}),ms))]);
+const slow=()=>`<div class="w"><div class="card" style="text-align:center"><h3>সংযোগ ধীর বা বন্ধ</h3><p class="sm">ইন্টারনেট চেক করে আবার চেষ্টা করুন। ধীর নেটওয়ার্কে প্রথমবার একটু বেশি সময় লাগতে পারে।</p><button onclick="home()">আবার চেষ্টা করুন</button></div></div>`;
+const HSVG='<svg class="hi" viewBox="0 0 120 120" width="92" height="92"><rect x="22" y="10" width="76" height="98" rx="12" fill="#fff" fill-opacity=".96"/><rect x="36" y="28" width="48" height="6" rx="3" fill="#cfe9dc"/><rect x="36" y="44" width="34" height="6" rx="3" fill="#cfe9dc"/><rect x="36" y="60" width="42" height="6" rx="3" fill="#cfe9dc"/><circle cx="88" cy="88" r="21" fill="var(--p2)" stroke="#fff" stroke-width="5"/><path d="M78 88l7 7 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DOC='<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>';
+function paint(ex,hs,anon){window.HS=hs;
+ const pc=a=>a.rev&&a.mcq?Math.round(a.score/a.mcq*100):null,g=hs.filter(a=>pc(a)!=null),avg=g.length?Math.round(g.reduce((t,a)=>t+pc(a),0)/g.length):0,best=g.length?Math.max(...g.map(pc)):0;
+ app.innerHTML=`<div class="w"><div class="card hero"><div><div class="hl">মক টেস্ট পোর্টাল</div><h2>${E(SITE.hero||'নিজের প্রস্তুতি যাচাই করুন')}</h2><p>${E(SITE.sub||'এনরোল করুন, সময় ধরে পরীক্ষা দিন এবং সাথে সাথে ফলাফল ও ভুল উত্তরের বিশ্লেষণ দেখুন।')}</p><div class="chips"><b>✓ তাৎক্ষণিক ফলাফল</b><b>✓ প্রোগ্রেস ট্র্যাকার</b><b>✓ মোবাইল-ফ্রেন্ডলি</b></div></div>${HSVG}</div>
+ ${SITE.notice?`<div class="card" style="background:#fff8e6;border-color:#fde7a8">📢 ${E(SITE.notice)}</div>`:''}
+ <div class="sh">চলমান পরীক্ষা</div>${ex.map(e=>`<div class="card ex"><div class="ei">${DOC}</div><div style="flex:1"><b>${E(e.title)}</b><div class="meta"><span>${bn(e.qids.length)}টি প্রশ্ন</span><span>${bn(e.mins)} মিনিট</span></div></div><button onclick="enroll('${e.id}')">এনরোল</button></div>`).join('')||'<div class="card sm" style="text-align:center">এখন কোনো পরীক্ষা চালু নেই। নতুন পরীক্ষা চালু হলে এখানে দেখতে পাবেন।</div>'}
+ <div class="sh">আমার প্রোগ্রেস</div>
+ ${hs.length?`<div class="st"><div><b>${bn(hs.length)}</b><span>পরীক্ষা</span></div><div><b>${bn(avg)}%</b><span>গড় ফলাফল</span></div><div><b>${bn(best)}%</b><span>সেরা ফলাফল</span></div></div>`+hs.map((a,i)=>{const p=pc(a);return`<div class="card row sp"><div><b>${E(a.examTitle)}</b><div class="sm">${dt(a.endMs)}</div></div><div class="row"><span class="pill ${p==null?'n':p>=70?'g':p>=40?'y':'r'}">${p==null?'অপেক্ষমাণ':bn(a.score)+'/'+bn(a.mcq)}</span><button class="s" onclick="showRes(HS[${i}])">বিস্তারিত</button></div></div>`}).join(''):(anon?`<div class="card"><b>আগে পরীক্ষা দিয়েছেন?</b><div class="sm" style="margin:4px 0 8px">ফোন নম্বর ও পিন দিয়ে লগইন করে যেকোনো ডিভাইসে প্রোগ্রেস ও কেনা উত্তরপত্র দেখুন।</div><label>মোবাইল নম্বর</label><input id="lp" inputmode="numeric" maxlength="11"><label>পিন</label><input id="ln" type="password" inputmode="numeric" maxlength="6"><button onclick="hl()">লগইন</button></div>`:'<div class="card sm" style="text-align:center">এখনো কোনো পরীক্ষা দেওয়া হয়নি।</div>')}
+ ${anon?'':'<div style="text-align:center;margin-top:6px"><button class="s" onclick="logout()">লগআউট</button></div>'}<p class="sm" style="text-align:center;margin-top:18px">${E(SITE.foot||'© সবুজ কম্পিউটার ট্রেনিং সেন্টার, তমালতলা বাজার, বাগাতিপাড়া, নাটোর')}</p></div>`}
+async function home(){document.body.classList.remove('pr');const tok=++HT,U=auth.currentUser,anon=!U||U.isAnonymous;
+ let ex=null;try{ex=JSON.parse(localStorage.getItem('exc')||'null')}catch(e){}
+ if(ex)paint(ex,window.HS||[],anon);else load();
+ try{const jobs=[getDocs(query(collection(db,'exams'),where('active','==',true)))];
+  if(!anon)jobs.push(getDocs(query(collection(db,'attempts'),where('uid','==',U.uid))),lo());else OM={};
+  const [e1,h1]=await T(Promise.all(jobs));if(tok!=HT)return;
+  ex=e1.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);localStorage.setItem('exc',JSON.stringify(ex));
+  paint(ex,h1?h1.docs.map(d=>d.data()).filter(a=>a.status=='done').sort((a,b)=>b.endMs-a.endMs):[],anon)
+ }catch(e){if(tok!=HT)return;if(ex)toast('নেটওয়ার্ক ধীর — সংরক্ষিত তথ্য দেখানো হচ্ছে');else app.innerHTML=e.code=='timeout'?slow():'<div class="w"><div class="card"><h3 class="bad" style="margin-top:0">লোড করা যায়নি</h3><p class="sm">'+E(e.code||e.message)+'</p><button onclick="home()">আবার চেষ্টা করুন</button></div></div>'}
 }
-function enroll(id){
+async function lbd(d){try{const s=await getDoc(doc(db,'boards',d.examId));if(!s.exists())return;const r=s.data().rows;$('#lb').innerHTML=`<div class="card"><b>লিডারবোর্ড — সেরা ${bn(r.length)}</b>${r.map((x,i)=>`<div class="row sp" style="padding:9px 0;border-bottom:1px solid var(--b)"><span>${bn(i+1)}. ${E(x.n)}</span><b>${bn(x.s)}/${bn(x.m)}</b></div>`).join('')}<div class="sm" style="margin-top:8px">অ্যাডমিন যাচাইকৃত ফলাফল থেকে হালনাগাদ হয়।</div></div>`}catch(e){}}
+function enroll(id){HT++;
  const p=JSON.parse(localStorage.getItem('prof')||'{}');
  app.innerHTML=`<div class="w"><div class="card"><h3 style="margin-top:0">এনরোলমেন্ট</h3>
  <label>পূর্ণ নাম</label><input id="n" value="${E(p.name||'')}" placeholder="আপনার নাম">
@@ -234,7 +250,7 @@ function enroll(id){
  <div class="card sm" style="background:#fff8e6">${E(SITE.rules||`⚠️ নিয়ম: পরীক্ষা চলাকালীন অন্য ট্যাব/অ্যাপে গেলে সতর্কতা দেওয়া হবে; ${bn(MV())} বার হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে। কপি, স্ক্রিনশট ও রাইট-ক্লিক নিষিদ্ধ। একই নম্বর দিয়ে একবারই পরীক্ষা দেওয়া যাবে।`)}</div>
  <div class="row"><button onclick="start('${id}')">পরীক্ষা শুরু করুন</button><button class="s" onclick="home()">ফিরে যান</button></div></div></div>`;
 }
-async function start(exId){
+async function start(exId){HT++;
  const name=$('#n').value.trim(),phone=$('#p').value.trim(),batch=$('#b').value.trim();
  if(name.length<3)return toast('সঠিক নাম লিখুন');
  if(!/^01\d{9}$/.test(phone))return toast('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');
@@ -301,7 +317,7 @@ function revHtml(rev,hide){
  return `${w.length?'<h4>❌ ভুল উত্তরগুলো ('+bn(w.length)+')</h4>'+w.map(x=>`<div class="card"><b>${E(x.q)}</b><div class="bad">আপনার উত্তর: ${E(x.u)||'দেওয়া হয়নি'}</div>${hide?'<div class="sm">🔒 সঠিক উত্তর দেখতে উত্তরপত্র নিন</div>':`<div class="ok">সঠিক উত্তর: ${E(x.c)}</div>`}</div>`).join(''):'<div class="card ok">🎉 সব MCQ সঠিক!</div>'}
  ${wr.length?'<h4>✍️ বড় প্রশ্নের আদর্শ উত্তর</h4>'+wr.map(x=>`<div class="card"><b>${E(x.q)}</b><div class="sm">আপনার উত্তর: ${E(x.u)||'দেওয়া হয়নি'}</div>${hide?'<div class="sm">🔒 আদর্শ উত্তর উত্তরপত্রে পাবেন</div>':`<div class="ok">আদর্শ উত্তর: ${E(x.c)}</div>`}</div>`).join(''):''}`;
 }
-function showRes(d){
+function showRes(d){HT++;setTimeout(()=>lbd(d),50);
  if(!d.rev){app.innerHTML=`<div class="w"><div class="card" style="text-align:center"><h3>✅ পরীক্ষা জমা হয়েছে</h3><p>ফলাফল প্রকাশ হলে হোম পেজের "আমার প্রোগ্রেস" অংশে দেখতে পাবেন।</p><button onclick="home()">হোমে ফিরুন</button></div></div>`;return}
  const p=d.mcq?Math.round(d.score/d.mcq*100):0,col=p>=70?'var(--g)':p>=40?'#e69a00':'var(--r)';
  const un=(d.rev||[]).filter(x=>x.t=='M'&&!x.u).length;
@@ -309,16 +325,16 @@ function showRes(d){
  <div class="ring" style="background:conic-gradient(${col} ${p*3.6}deg,#e3ece6 0)"><span style="background:#fff;border-radius:50%;width:98px;height:98px;display:grid;place-items:center">${bn(p)}%</span></div>
  <b style="color:${col}">${p>=80?'চমৎকার! 🏆':p>=60?'ভালো হয়েছে 👍':p>=40?'আরও অনুশীলন দরকার':'আবার চেষ্টা করুন 💪'}</b><div class="row" style="justify-content:center;gap:18px;margin-top:6px"><span class="ok">✔ সঠিক ${bn(d.score)}</span><span class="bad">✘ ভুল ${bn(d.mcq-d.score-un)}</span><span class="sm">○ বাকি ${bn(un)}</span></div>
  ${d.wt!=null?`<div class="sm">✍️ বড় প্রশ্নের নম্বর: ${bn(d.wt)}/${bn(10*d.rev.filter(x=>x.t=='W').length)}</div>`:''}<div class="sm" style="margin-top:6px">${E(d.name)} · ${E(d.batch)}${d.auto?' · স্বয়ংক্রিয় জমা':''}</div></div>
- ${revHtml(d.rev||[],SITE.showAns===false)}${sheetBlock(d)}<button onclick="home()">হোমে ফিরুন</button></div>`;
+ <div id="lb"></div>${revHtml(d.rev||[],SITE.showAns===false)}${sheetBlock(d)}<button onclick="home()">হোমে ফিরুন</button></div>`;
  scrollTo(0,0);
 }
 
-async function lo(){OM={};try{(await getDocs(query(collection(db,'orders'),where('uid','==',auth.currentUser.uid)))).docs.forEach(x=>OM[x.data().examId]={id:x.id,...x.data()})}catch(e){}}
+async function lo(){OM={};if(!auth.currentUser)return;try{(await getDocs(query(collection(db,'orders'),where('uid','==',auth.currentUser.uid)))).docs.forEach(x=>OM[x.data().examId]={id:x.id,...x.data()})}catch(e){}}
 function sheetBlock(d){window.LAT=window.LAT||{};LAT[d.examId]=d;if(SITE.sheetOn===false)return'';const o=OM[d.examId],pr=SITE.price??20;
  if(!o||o.status=='rejected')return`<div class="card"><b>📘 পূর্ণাঙ্গ উত্তরপত্র</b><div class="sm" style="margin:6px 0 10px">পরীক্ষার সব প্রশ্নের সঠিক উত্তরসহ প্রিন্টযোগ্য উত্তরপত্র মাত্র <b>${bn(pr)} টাকায়</b>।${o?'<br><span class="bad">আগের অনুরোধ বাতিল হয়েছে। সঠিক ট্রানজেকশন আইডি দিয়ে আবার চেষ্টা করুন।</span>':''}</div><button onclick="buy('${d.examId}')">উত্তরপত্র কিনুন</button></div>`;
  if(o.status=='pending')return`<div class="card">⏳ <b>পেমেন্ট যাচাই চলছে</b><div class="sm">TrxID: ${E(o.trx)} — অ্যাডমিন অনুমোদন দিলে উত্তরপত্র খুলে যাবে। হোমে এসে আবার দেখুন।</div></div>`;
  return`<div class="card"><b>✅ উত্তরপত্র আনলক হয়েছে</b><br><button style="margin-top:10px" onclick="sheet('${d.examId}')">📘 উত্তরপত্র দেখুন</button></div>`}
-function buy(examId){const pr=SITE.price??20,no=SITE.bkash||'01724084350',p=JSON.parse(localStorage.getItem('prof')||'{}');
+function buy(examId){HT++;const pr=SITE.price??20,no=SITE.bkash||'01724084350',p=JSON.parse(localStorage.getItem('prof')||'{}');
  app.innerHTML=`<div class="w"><div class="card"><h3 style="margin-top:0">📘 উত্তরপত্র কিনুন</h3><div class="card" style="background:#fff0f6;border-color:#ffd0e3"><b>বিকাশ — Send Money</b><div style="font-size:24px;font-weight:700;margin:6px 0">${E(no)}</div><div class="sm">এই নম্বরে <b>Send Money</b> করুন, পরিমাণ: <b>${bn(pr)} টাকা</b>। তারপর নিচে TrxID দিন।</div><button class="s" style="margin-top:8px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${E(no)}');toast('নম্বর কপি হয়েছে')">নম্বর কপি করুন</button></div>${SITE.payNote?`<div class="sm" style="margin-bottom:10px">${E(SITE.payNote)}</div>`:''}
  <label>যে বিকাশ নম্বর থেকে পাঠিয়েছেন</label><input id="bs" inputmode="numeric" maxlength="11" value="${E(p.phone||'')}"><label>ট্রানজেকশন আইডি (TrxID)</label><input id="bt" maxlength="12" placeholder="যেমন: 9AB1C2D3E4" style="text-transform:uppercase">
  <div class="row"><button onclick="ord('${examId}')">জমা দিন</button><button class="s" onclick="home()">ফিরে যান</button></div></div></div>`}
@@ -331,14 +347,14 @@ async function ord(examId){const sd=$('#bs').value.trim(),trx=$('#bt').value.tri
   b.set(doc(db,'trxs',trx),{uid,ts:t});await b.commit();toast('জমা হয়েছে — অনুমোদনের অপেক্ষা করুন')}
  catch(e){toast('এই TrxID আগেই ব্যবহৃত হয়েছে অথবা সমস্যা হয়েছে')}
  home()}
-async function sheet(examId){load();
+async function sheet(examId){HT++;load();
  try{const uid=auth.currentUser.uid,[sd,ad]=await Promise.all([getDoc(doc(db,'sheets',examId)),getDoc(doc(db,'attempts',examId+'_'+uid))]);const it=sd.data().items,a=ad.data(),nm=(a.name+' · '+a.phone).replace(/['"<>&]/g,''),w=encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><text x="10" y="120" transform="rotate(-25 160 110)" font-size="15" fill="rgba(0,0,0,.08)" font-family="sans-serif">${nm}</text></svg>`);
   document.body.classList.add('pr');
   app.innerHTML=`<div class="w"><div class="row sp noprint" style="margin-bottom:12px"><button class="s" onclick="home()">← ফিরুন</button><button onclick="print()">🖨 প্রিন্ট / PDF সেভ</button></div><div class="card" style="background-image:url('data:image/svg+xml,${w}')"><div style="text-align:center;margin-bottom:10px"><h3 style="margin:0">${E(SITE.name||'সবুজ কম্পিউটার ট্রেনিং সেন্টার')}</h3><div class="sm">উত্তরপত্র — ${E(a.examTitle)}</div><div class="sm">${E(a.name)} · ${E(a.phone)}</div></div>${it.map((x,i)=>`<div class="si"><b>${bn(i+1)}। ${E(x.q)}</b>${x.t=='M'?x.o.map((o,j)=>`<div class="${j==x.a?'cr':''}" style="padding:3px 0 3px 12px">${'কখগঘঙচ'[j]}) ${E(o)}${j==x.a?' ✔':''}</div>`).join(''):`<div class="cr" style="padding:4px 0 0 12px">${E(x.ans||'—')}</div>`}</div>`).join('')}<div class="sm" style="text-align:center;margin-top:12px">শুধু ${E(a.name)}-এর ব্যক্তিগত ব্যবহারের জন্য। শেয়ার করা নিষিদ্ধ।</div></div></div>`;scrollTo(0,0)}
  catch(e){toast('উত্তরপত্র খোলা যায়নি — অনুমোদনের অপেক্ষা করুন');home()}}
 /* ---------- অ্যাডমিন ---------- */
-let OR=[],OM={},tab='o',QB=[],EX=[];
-async function admin(){
+let HT=0,OR=[],OM={},tab='o',QB=[],EX=[];
+async function admin(){HT++;
  const u=auth.currentUser;
  if(!u||u.isAnonymous){app.innerHTML=`<div class="w"><div class="card"><h3 style="margin-top:0">🔐 অ্যাডমিন লগইন</h3><label>ইমেইল</label><input id="em" type="email"><label>পাসওয়ার্ড</label><input id="pw" type="password"><button onclick="login()">লগইন</button> <button class="s" onclick="location.hash='';route()">স্টুডেন্ট পেজ</button></div></div>`;return}
  load();
@@ -352,7 +368,7 @@ async function admin(){
  ({o:tO,q:tQ,e:tE,r:tR,p:tP,s:tS})[tab]();
 }
 const login=async()=>{try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value);admin()}catch(e){toast('ইমেইল বা পাসওয়ার্ড ভুল')}};
-const logout=async()=>{await signOut(auth);await signInAnonymously(auth);location.hash='';route()};
+const logout=async()=>{await signOut(auth);location.hash='';route()};
 function tQ(){
  $('#tb').innerHTML=`<div class="card"><b>নতুন প্রশ্ন</b><div class="row"><div style="flex:1"><label>ধরন</label><select id="qt" onchange="qtc()"><option value="M">MCQ</option><option value="W">বড় প্রশ্ন</option></select></div><div style="flex:1"><label>লেভেল</label><select id="ql"><option value="1">সহজ</option><option value="2">মাঝারি</option><option value="3">কঠিন</option></select></div></div>
  <label>প্রশ্ন</label><textarea id="qq" rows="2"></textarea>
@@ -405,6 +421,7 @@ async function tR(){
  window.AT=at;const dn=at.filter(a=>a.ver),av=dn.length?Math.round(dn.reduce((s,a)=>s+(a.mcq?a.score/a.mcq:0),0)/dn.length*100):0,mx=dn.length?Math.max(...dn.map(a=>a.score)):0;
  const m={};dn.forEach(a=>(a.rev||[]).forEach(x=>{if(x.t=='M'){const r=m[x.q]||(m[x.q]={w:0,n:0});r.n++;if(!x.ok)r.w++}}));
  const hq=Object.entries(m).filter(([,r])=>r.w).sort((a,b)=>b[1].w/b[1].n-a[1].w/a[1].n||b[1].w-a[1].w).slice(0,5);
+ setDoc(doc(db,'boards',id),{rows:dn.slice(0,10).map(a=>({n:(a.name||'').split(' ')[0],s:a.score,m:a.mcq})),ts:Date.now()}).catch(()=>{});
  $('#rs').innerHTML=`<div class="row" style="margin:8px 0"><span class="bd">অংশগ্রহণ: ${bn(at.length)}</span><span class="bd">যাচাইকৃত: ${bn(dn.length)}</span><span class="bd">গড়: ${bn(av)}%</span><span class="bd">সর্বোচ্চ: ${bn(mx)}</span></div>
  <div class="row" style="margin-bottom:10px"><button class="s" onclick="csv()">⬇ CSV</button><button class="s" onclick="pubE('${id}')">✅ সব পুনঃযাচাই</button><button class="d" onclick="dsa()">🗑 নির্বাচিত মুছুন</button></div>
  ${hq.length?`<div class="card" style="background:#fffaf0"><b>🔥 সবচেয়ে বেশি ভুল হওয়া প্রশ্ন</b>${hq.map(([q,r])=>`<div class="sm" style="margin-top:6px">${E(q)} — <b class="bad">${bn(Math.round(r.w/r.n*100))}% ভুল</b> (${bn(r.w)}/${bn(r.n)})</div>`).join('')}</div>`:''}
@@ -451,9 +468,10 @@ async function ss(){const g=i=>($('#'+i)?.value||'').trim(),c=i=>$('#'+i)?.check
 const rl=()=>{SITE.logo='';ss().then(tS)};
 /* ---------- রাউটিং ---------- */
 function route(){document.body.classList.remove('pr');md0();location.hash=='#admin'?admin():home()}
-Object.assign(window,{buy,ord,sheet,tP,ordSt,lo,sa,scn,dsel,sa2,dsa,cln,lg,ss,rl,hl,pubE,editE,saveE,saveW,mig,fq,editQ,saveQ,csv,md0,enroll,start,pick,wr,nav,go,fin,home,showRes,login,logout,admin,qtc,addQ,delQ,imp,seed,cc,auto20,mkE,tg,delE,dtl,delA,route});
+Object.assign(window,{lbd,buy,ord,sheet,tP,ordSt,lo,sa,scn,dsel,sa2,dsa,cln,lg,ss,rl,hl,pubE,editE,saveE,saveW,mig,fq,editQ,saveQ,csv,md0,enroll,start,pick,wr,nav,go,fin,home,showRes,login,logout,admin,qtc,addQ,delQ,imp,seed,cc,auto20,mkE,tg,delE,dtl,delA,route});
 Object.defineProperty(window,'tab',{get:()=>tab,set:v=>tab=v});
 addEventListener('hashchange',()=>{if(!S||S.done)route()});
 try{SITE=JSON.parse(localStorage.getItem('site')||'{}')}catch(e){}brand();
-onAuthStateChanged(auth,async u=>{if(!u){try{await signInAnonymously(auth)}catch(e){fail(e)}return}if(!window.__b){window.__b=1;loadSite();route()}},fail);
+onAuthStateChanged(auth,u=>{if(!window.__b){window.__b=1;loadSite();route()}},fail);
+setTimeout(()=>{if(app.querySelector('.sk')&&!location.hash.includes('admin'))app.innerHTML=slow()},20000);
 </script></body></html>
